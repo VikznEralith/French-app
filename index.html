@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cahier de français</title>
+<meta name="claude:search" content="A French learning app for absolute beginners (A1) that looks like a ruled French school notebook. It teaches 435 everyday words and phrases with spaced repetition flashcards, short grammar lessons, verb and number drills, sentence building, listening practice and scripted conversations. Similar to Anki, Duolingo or a vocabulary trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Playwrite+FR+Moderne:wght@100..400&display=swap">
+<style>
+/* A French school notebook: Seyès ruling, violet ink, four highlighters. At night it becomes the blackboard. */
+:root{color-scheme:light dark;
+--page:light-dark(#fff,#1e2f29);--ink:light-dark(#17132b,#f4f2e8);--soft:light-dark(#5b5673,#b9c6bf);
+--act:light-dark(#3d2a91,#f1e6a8);--onact:light-dark(#fff,#1b2723);--bar:light-dark(#3d2a91,#14211d);--onbar:#fff;
+--r1:light-dark(#ece9fa,#263a33);--r2:light-dark(#c3bbee,#3c554c);--margin:light-dark(#e2445c,#ef93a0);
+--hy:light-dark(#ffe95c,#ecd64d);--ho:light-dark(#ffc07a,#eba95f);--hb:light-dark(#a9ddff,#86c3ea);--hp:light-dark(#ffbeda,#e99bbd);
+--ok:light-dark(#16704a,#93dcae);--no:light-dark(#b3223d,#ffa3ae);--hand:"Playwrite FR Moderne","Segoe Script","Snell Roundhand",cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",Verdana,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h2{font:400 24px/1.5 var(--hand);margin-bottom:10px}h2 .hl{display:inline-block;padding:.05em .4em .12em}h3{font-size:18px;line-height:1.35}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--act)}
+:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
+.hl{color:#17132b;padding:.06em .28em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:var(--hy)}
+.hl.o{background:var(--ho)}.hl.b{background:var(--hb)}.hl.p{background:var(--hp)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{flex:1;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}
+.w{max-width:680px;margin:0 auto;padding:20px 18px 36px}
+.seyes{background-color:var(--page);background-image:linear-gradient(var(--r2) 1px,transparent 1px),linear-gradient(90deg,var(--r2) 1px,transparent 1px),linear-gradient(var(--r1) 1px,transparent 1px);background-size:100% 32px,32px 100%,100% 8px}
+.hero{border-bottom:1px solid var(--r2);position:relative}
+.hero::before{content:"";position:absolute;inset:0 auto 0 max(33px,calc(50vw - 307px));width:2px;background:var(--margin)}
+.hero .w{padding:0 18px 32px 50px}
+.date{font:300 clamp(19px,6.4vw,38px)/64px var(--hand);padding-top:21px;white-space:nowrap}
+.date span{border-bottom:3px solid var(--margin);padding-bottom:1px}
+.date+p{line-height:32px;height:32px;margin-top:11px;color:var(--soft)}
+.plan{list-style:none;padding:0;margin:0 0 16px}
+.plan li{display:flex;gap:10px;align-items:baseline;line-height:32px}
+.plan b{min-width:2.2ch;text-align:right;font-size:21px}.plan .done{color:var(--soft)}.plan .done b{color:var(--ok)}
+.go{display:block;width:100%;min-height:54px;border:0;border-radius:8px;background:var(--act);color:var(--onact);font-weight:700;font-size:18px;padding:12px 18px}
+.go.alt{background:var(--page);color:var(--ink);border:2px solid var(--act)}
+.go:disabled{opacity:.45}
+.lk{background:none;border:0;padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:var(--act)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+.week div{text-align:center;font-size:14px;color:var(--soft)}
+.week i{display:grid;place-items:center;height:40px;border:1.5px solid var(--r2);border-radius:5px;margin-top:4px;color:#17132b;font-style:normal}
+.week .on{background:var(--hy);border-color:transparent}.week .now{border:2px solid var(--act)}
+section+section{margin-top:30px}
+.note{font-size:15px;color:var(--soft)}
+nav{flex:none;background:var(--bar);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{background:none;border:0;color:#fff;min-height:58px;font-size:13px;display:grid;place-items:center;align-content:center;gap:2px;opacity:.72;border-top:3px solid transparent}
+nav button[aria-current=page]{opacity:1;border-color:var(--hy);font-weight:700}
+nav button:focus-visible{outline-color:#fff;outline-offset:-4px}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.in-s nav{display:none}
+/* session */
+.top{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--bar);color:#fff}
+.top[hidden]{display:none}
+.top button{background:none;border:0;color:#fff;width:44px;height:44px;display:grid;place-items:center}
+.top button:disabled{opacity:.3}
+.pg{flex:1;height:8px;border-radius:4px;background:#ffffff40;overflow:hidden}.pg i{display:block;height:100%;background:var(--hy);transition:width .25s}
+.s{min-height:100%;display:flex;flex-direction:column}
+.sheet{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 18px;min-height:224px;border-bottom:1px solid var(--r2);gap:6px}
+.sheet .big{font-weight:700;font-size:clamp(30px,9vw,46px);line-height:1.2;overflow-wrap:anywhere;background:var(--page);padding:0 .25em;border-radius:6px}
+.sheet .cue{font-size:15px;color:var(--soft);background:var(--page);padding:0 .5em;border-radius:4px}
+.sheet .mean{font-size:23px;background:var(--page);padding:0 .35em;border-radius:4px}
+.ipa{color:var(--soft);background:var(--page);padding:0 .4em}
+.spk{width:52px;height:52px;border-radius:50%;border:0;background:var(--act);color:var(--onact);display:inline-grid;place-items:center;flex:none}
+.spk.sm{width:44px;height:44px;background:none;color:var(--act)}
+.spk.on{animation:pu .7s infinite alternate}@keyframes pu{to{transform:scale(1.1)}}
+.row{display:flex;gap:10px;align-items:center}
+.body{flex:1;width:100%;max-width:680px;margin:0 auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.body>.sp{flex:1}
+.ex{display:flex;gap:8px;align-items:center;text-align:left}.ex p:last-child{color:var(--soft);font-size:16px}.ex div{flex:1}
+.pin{background:var(--hp);color:#17132b;border-radius:4px;padding:8px 12px;font-size:16px;text-align:left}
+.opts{display:grid;gap:10px}
+.opt{min-height:52px;text-align:left;padding:10px 14px;border:2px solid var(--r2);border-radius:8px;background:var(--page);font-size:18px}
+.opt.good{border-color:var(--ok);background:var(--hy);color:#17132b;font-weight:700}.opt.bad{border-color:var(--no);text-decoration:line-through}
+.opt:disabled{cursor:default;opacity:1}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gr button{min-height:62px;border:2px solid var(--act);border-radius:8px;background:var(--page);font-weight:700;padding:6px 2px;font-size:16px;line-height:1.3}
+.gr small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.fld{width:100%;min-height:56px;font-size:21px;border:0;border-bottom:3px solid var(--act);background:light-dark(#f7f5ff,#26392f);padding:8px 12px;border-radius:6px 6px 0 0}
+.keys{display:flex;flex-wrap:wrap;gap:6px}.keys button{min-width:38px;height:44px;flex:1;border:1.5px solid var(--r2);background:var(--page);border-radius:6px;font-size:19px;padding:0}
+.fb{font-size:19px;font-weight:700}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;align-content:flex-start}
+.tiles.ans{border-bottom:2px solid var(--r2);padding-bottom:8px;min-height:58px}
+.tl{min-height:46px;padding:6px 13px;border:2px solid var(--r2);border-radius:7px;background:var(--page);font-size:18px}.tl.used{visibility:hidden}
+table{border-collapse:collapse;width:100%}td,th{padding:8px 8px 8px 0;border-bottom:1px solid var(--r2);text-align:left;vertical-align:top;font-weight:400}td:first-child{font-weight:700}
+.cj{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}
+.cj caption{text-align:left;padding-bottom:4px}.cj td:first-child{font-weight:400;color:var(--soft);width:44%}.cj td:last-child{font-weight:700}
+.src{font-size:14px;color:var(--soft)}.src a{color:inherit}
+.li{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--r2);padding:10px 2px;min-height:56px}
+.li>span{flex:1}.li small{display:block;color:var(--soft);font-size:15px}
+.st{width:18px;height:18px;border-radius:50%;border:2px solid var(--r2);flex:none}.st.a{background:linear-gradient(90deg,var(--act) 50%,transparent 50%);border-color:var(--act)}.st.b{background:var(--act);border-color:var(--act)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin:10px 0}.lg span{display:inline-flex;gap:6px;align-items:center}
+.bub{display:grid;gap:3px;margin-bottom:16px;max-width:88%}.bub.y{margin-left:auto;text-align:right;justify-items:end}.bub p{font-size:19px;line-height:1.65}.bub small{color:var(--soft);font-size:15px}
+.set{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--r2);min-height:58px}.set label{flex:1}
+.set select,.set input[type=number],.srch{min-height:44px;border:2px solid var(--r2);border-radius:7px;background:var(--page);padding:6px 10px;font-size:16px}
+.set input[type=checkbox]{width:26px;height:26px;accent-color:light-dark(#3d2a91,#d9c95a)}.set input[type=range]{width:44%;accent-color:light-dark(#3d2a91,#d9c95a)}
+.srch{width:100%}textarea{width:100%;min-height:110px;border:2px solid var(--r2);border-radius:7px;background:var(--page);padding:10px;font-size:16px}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.big3 b{display:block;font-size:34px;line-height:1.15}.big3 span{font-size:14px;color:var(--soft);line-height:1.3;display:block}
+.fc{display:grid;gap:6px;margin-top:8px}.fc div{display:grid;grid-template-columns:3.4em 1fr 2.4em;gap:8px;align-items:center;font-size:15px}.fc i{display:block;height:20px;background:var(--hb);border-radius:3px}.fc b{text-align:right}
+details{border-bottom:1px solid var(--r2);padding:6px 0}summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400}details[open]>summary::after{content:"−"}
+details>div{display:grid;gap:10px;padding-bottom:12px;font-size:16px}
+.ov{position:fixed;inset:0;background:#0009;display:grid;align-items:end;justify-items:center;z-index:5}
+.ov>div{background:var(--page);width:100%;max-width:680px;max-height:88%;overflow:auto;border-radius:14px 14px 0 0;padding:20px 18px 26px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .go{font-size:16px;padding:8px}
+@media(min-width:720px){.s .sheet{min-height:280px}.opts.o2{grid-template-columns:1fr 1fr}}
+</style>
+<div id="top" class="top" hidden></div>
+<main id="m"><div class="hero seyes"><div class="w"><p class="date"><span>Bonjour</span></p><p>Opening your notebook</p></div></div></main>
+<nav id="nav" aria-label="Main"></nav>
+<div id="ov"></div>
+<script>
+const DATA={"units":[{"id":"meet","en":"Meeting people","fr":"Faire connaissance"},{"id":"cafe","en":"At the café","fr":"Au café"},{"id":"family","en":"Family and friends","fr":"La famille et les amis"},{"id":"home","en":"At home","fr":"À la maison"},{"id":"food","en":"Bakery and market","fr":"À la boulangerie et au marché"},{"id":"numbers","en":"Numbers","fr":"Les nombres"},{"id":"time","en":"Days and time","fr":"Le temps qui passe"},{"id":"city","en":"Getting around","fr":"En ville"},{"id":"clothes","en":"Clothes and colors","fr":"Les vêtements et les couleurs"},{"id":"work","en":"School and work","fr":"Les études et le travail"},{"id":"routine","en":"My day","fr":"Ma journée"},{"id":"body","en":"Weather and health","fr":"Le temps et la santé"},{"id":"travel","en":"Going places","fr":"En voyage"}],"words":[{"i":"bonjour","fr":"bonjour","en":"hello, good morning","k":"p","ex":"Bonjour, ça va ?","xe":"Hello, how are you?","u":"meet","s":["FreeDict","WOLF"],"p":"bɔ̃ʒuʁ"},
+{"i":"bonsoir","fr":"bonsoir","en":"good evening","k":"p","ex":"Bonsoir, madame.","xe":"Good evening, ma'am.","u":"meet","s":["@omni","@busuu"],"p":"bɔ̃swaʁ"},
+{"i":"salut","fr":"salut","en":"hi (informal)","k":"p","ex":"Salut, Marie !","xe":"Hi, Marie!","u":"meet","s":["Apertium","WOLF"],"p":"saly"},
+{"i":"au-revoir","fr":"au revoir","en":"goodbye","k":"p","ex":"Au revoir et merci !","xe":"Goodbye and thank you!","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"]},
+{"i":"merci","fr":"merci","en":"thank you","k":"p","ex":"Merci beaucoup.","xe":"Thank you very much.","u":"meet","s":["FreeDict","WOLF"],"p":"mɛʁsi"},
+{"i":"s-il-vous-plait","fr":"s'il vous plaît","en":"please (formal)","k":"p","ex":"Un café, s'il vous plaît.","xe":"A coffee, please.","u":"meet","s":["FreeDict","WOLF","Wiktionary"]},
+{"i":"s-il-te-plait","fr":"s'il te plaît","en":"please (to a friend)","k":"p","ex":"Ferme la porte, s'il te plaît.","xe":"Close the door, please.","u":"meet","s":["WOLF","Wiktionary"]},
+{"i":"pardon","fr":"pardon","en":"sorry, excuse me","k":"p","ex":"Pardon, où est la gare ?","xe":"Excuse me, where is the train station?","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"paʁdɔ̃"},
+{"i":"excusez-moi","fr":"excusez-moi","en":"excuse me (formal)","k":"p","ex":"Excusez-moi, vous parlez anglais ?","xe":"Excuse me, do you speak English?","u":"meet","s":["@berl","@busuu"]},
+{"i":"oui","fr":"oui","en":"yes","k":"p","ex":"Oui, je comprends.","xe":"Yes, I understand.","u":"meet","s":["Apertium","FreeDict","WOLF"],"p":"wi"},
+{"i":"non","fr":"non","en":"no","k":"p","ex":"Non, je ne sais pas.","xe":"No, I don't know.","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"nɔ̃"},
+{"i":"de-rien","fr":"de rien","en":"you're welcome","k":"p","ex":"Merci ! De rien.","xe":"Thank you! You're welcome.","u":"meet","s":["@berl","@lopie"]},
+{"i":"enchante","fr":"enchanté","en":"nice to meet you","k":"a","ex":"Enchanté, je suis Paul.","xe":"Nice to meet you, I'm Paul.","u":"meet","s":["WOLF","Wiktionary"],"f":"enchantée","n":"Written enchantée when a woman says it. Both sound the same."},
+{"i":"je-m-appelle","fr":"je m'appelle","en":"my name is","k":"p","ex":"Je m'appelle Camille.","xe":"My name is Camille.","u":"meet","s":["@expat","FreeDict"]},
+{"i":"ca-va","fr":"ça va ?","en":"how are you? (informal)","k":"p","ex":"Salut, ça va ?","xe":"Hi, how are you?","u":"meet","s":["@flu","@lopie"]},
+{"i":"le-nom","fr":"le nom","en":"the name","k":"m","ex":"Quel est ton nom ?","xe":"What is your name?","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"nɔ̃"},
+{"i":"etre","fr":"être","en":"to be","k":"v","ex":"Je suis à la maison.","xe":"I am at home.","u":"meet","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"ɛtʁ"},
+{"i":"avoir","fr":"avoir","en":"to have","k":"v","ex":"J'ai deux frères.","xe":"I have two brothers.","u":"meet","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"avwaʁ"},
+{"i":"parler","fr":"parler","en":"to speak, to talk","k":"v","ex":"Tu parles français ?","xe":"Do you speak French?","u":"meet","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"paʁle"},
+{"i":"comprendre","fr":"comprendre","en":"to understand","k":"v","ex":"Je ne comprends pas la question.","xe":"I don't understand the question.","u":"meet","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"kɔ̃pʁɑ̃dʁ"},
+{"i":"habiter","fr":"habiter","en":"to live (in a place)","k":"v","ex":"J'habite à Paris.","xe":"I live in Paris.","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"abite"},
+{"i":"francais","fr":"français","en":"French","k":"a","ex":"Elle est française.","xe":"She is French.","u":"meet","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"fʁɑ̃sɛ","f":"française","n":"Language names take no capital letter in French."},
+{"i":"anglais","fr":"anglais","en":"English","k":"a","ex":"Je parle anglais.","xe":"I speak English.","u":"meet","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"ɑ̃glɛ","f":"anglaise"},
+{"i":"americain","fr":"américain","en":"American","k":"a","ex":"Je suis américain.","xe":"I am American.","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"ameʁikɛ̃","f":"américaine"},
+{"i":"la-personne","fr":"la personne","en":"the person","k":"f","ex":"C'est une personne importante.","xe":"That is an important person.","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pɛʁsɔn"},
+{"i":"la-ville","fr":"la ville","en":"the city, the town","k":"f","ex":"J'aime cette ville.","xe":"I like this city.","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"vil"},
+{"i":"le-pays","fr":"le pays","en":"the country","k":"m","ex":"C'est un grand pays.","xe":"It's a big country.","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"un-peu","fr":"un peu","en":"a little","k":"w","ex":"Je parle un peu français.","xe":"I speak a little French.","u":"meet","s":["WOLF","Wiktionary"]},
+{"i":"tres","fr":"très","en":"very","k":"w","ex":"Tu es très gentil.","xe":"You are very kind.","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"tʁɛ"},
+{"i":"bien","fr":"bien","en":"well","k":"w","ex":"Il parle bien anglais.","xe":"He speaks English well.","u":"meet","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"bjɛ̃"},
+{"i":"et","fr":"et","en":"and","k":"w","ex":"Paul et Marie sont ici.","xe":"Paul and Marie are here.","u":"meet","s":["Apertium","FreeDict"],"p":"e"},
+{"i":"moi","fr":"moi","en":"me","k":"w","ex":"Un thé pour moi, s'il vous plaît.","xe":"A tea for me, please.","u":"meet","s":["FreeDict","WOLF"],"p":"mwa"},
+{"i":"d-accord","fr":"d'accord","en":"okay, agreed","k":"p","ex":"D'accord, on y va !","xe":"Okay, let's go!","u":"meet","s":["Apertium","WOLF"]},
+{"i":"le-cafe","fr":"le café","en":"the coffee, the café","k":"m","ex":"Je voudrais un café.","xe":"I would like a coffee.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"kafe"},
+{"i":"le-the","fr":"le thé","en":"the tea","k":"m","ex":"Je préfère le thé.","xe":"I prefer tea.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"te"},
+{"i":"l-eau","fr":"l'eau","en":"the water","k":"f","ex":"Je bois de l'eau.","xe":"I'm drinking water.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"o","n":"Feminine, even though most words in -eau are masculine."},
+{"i":"le-lait","fr":"le lait","en":"the milk","k":"m","ex":"Tu veux du lait dans ton café ?","xe":"Do you want milk in your coffee?","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"lɛ"},
+{"i":"le-sucre","fr":"le sucre","en":"the sugar","k":"m","ex":"Un café sans sucre, s'il vous plaît.","xe":"A coffee without sugar, please.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"sykʁ"},
+{"i":"le-jus-d-orange","fr":"le jus d'orange","en":"the orange juice","k":"m","ex":"Je prends un jus d'orange.","xe":"I'm having an orange juice.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-vin","fr":"le vin","en":"the wine","k":"m","ex":"Il boit un verre de vin.","xe":"He is drinking a glass of wine.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"vɛ̃"},
+{"i":"la-biere","fr":"la bière","en":"the beer","k":"f","ex":"Une bière, s'il vous plaît.","xe":"A beer, please.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"bjɛʁ"},
+{"i":"la-table","fr":"la table","en":"the table","k":"f","ex":"La table est libre.","xe":"The table is free.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"tabl"},
+{"i":"le-verre","fr":"le verre","en":"the glass","k":"m","ex":"Je voudrais un verre d'eau.","xe":"I would like a glass of water.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"vɛʁ"},
+{"i":"la-tasse","fr":"la tasse","en":"the cup","k":"f","ex":"La tasse est chaude.","xe":"The cup is hot.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"tas"},
+{"i":"le-serveur","fr":"le serveur","en":"the waiter","k":"m","ex":"Le serveur est très gentil.","xe":"The waiter is very kind.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"sɛʁvœʁ"},
+{"i":"l-addition","fr":"l'addition","en":"the check, the bill","k":"f","ex":"L'addition, s'il vous plaît.","xe":"The check, please.","u":"cafe","s":["FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"adisjɔ̃"},
+{"i":"le-sandwich","fr":"le sandwich","en":"the sandwich","k":"m","ex":"Je mange un sandwich au fromage.","xe":"I'm eating a cheese sandwich.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"sɑ̃dwitʃ"},
+{"i":"la-salade","fr":"la salade","en":"the salad","k":"f","ex":"Elle prend une salade.","xe":"She is having a salad.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"salad"},
+{"i":"le-dessert","fr":"le dessert","en":"the dessert","k":"m","ex":"Tu veux un dessert ?","xe":"Do you want a dessert?","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-gateau","fr":"le gâteau","en":"the cake","k":"m","ex":"Ce gâteau est très bon.","xe":"This cake is very good.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"gato"},
+{"i":"le-chocolat","fr":"le chocolat","en":"the chocolate","k":"m","ex":"J'adore le chocolat.","xe":"I love chocolate.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"je-voudrais","fr":"je voudrais","en":"I would like","k":"p","ex":"Je voudrais une table pour deux personnes.","xe":"I would like a table for two people.","u":"cafe","s":["@lopie2","@berl"]},
+{"i":"vouloir","fr":"vouloir","en":"to want","k":"v","ex":"Tu veux un café ?","xe":"Do you want a coffee?","u":"cafe","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"vulwaʁ"},
+{"i":"prendre","fr":"prendre","en":"to take, to have (food or drink)","k":"v","ex":"Je prends un thé.","xe":"I'm having a tea.","u":"cafe","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"pʁɑ̃dʁ"},
+{"i":"boire","fr":"boire","en":"to drink","k":"v","ex":"Qu'est-ce que tu bois ?","xe":"What are you drinking?","u":"cafe","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"bwaʁ"},
+{"i":"manger","fr":"manger","en":"to eat","k":"v","ex":"Nous mangeons au restaurant.","xe":"We are eating at the restaurant.","u":"cafe","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"mɑ̃ʒe"},
+{"i":"avoir-faim","fr":"avoir faim","en":"to be hungry","k":"p","ex":"J'ai très faim.","xe":"I'm very hungry.","u":"cafe","s":["@utav","@law"],"n":"Say j'ai faim, never je suis faim. French says \"I have hunger\"."},
+{"i":"avoir-soif","fr":"avoir soif","en":"to be thirsty","k":"p","ex":"Tu as soif ?","xe":"Are you thirsty?","u":"cafe","s":["@utav","@law"],"n":"Say j'ai soif, never je suis soif."},
+{"i":"bon","fr":"bon","en":"good","k":"a","ex":"Ce café est bon.","xe":"This coffee is good.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"bɔ̃","f":"bonne"},
+{"i":"chaud","fr":"chaud","en":"hot","k":"a","ex":"Le thé est chaud.","xe":"The tea is hot.","u":"cafe","s":["Apertium","WOLF","Wiktionary"],"p":"ʃo","f":"chaude","n":"For a person feeling hot, use avoir chaud."},
+{"i":"froid","fr":"froid","en":"cold","k":"a","ex":"La soupe est froide.","xe":"The soup is cold.","u":"cafe","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"fʁwa","f":"froide","n":"For a person feeling cold, use avoir froid."},
+{"i":"avec","fr":"avec","en":"with","k":"w","ex":"Un café avec du lait.","xe":"A coffee with milk.","u":"cafe","s":["Apertium","FreeDict"],"p":"avɛk"},
+{"i":"sans","fr":"sans","en":"without","k":"w","ex":"Je bois mon café sans sucre.","xe":"I drink my coffee without sugar.","u":"cafe","s":["Apertium","FreeDict"],"p":"sɑ̃"},
+{"i":"ou","fr":"ou","en":"or","k":"w","ex":"Tu veux du thé ou du café ?","xe":"Do you want tea or coffee?","u":"cafe","s":["Apertium","FreeDict"],"p":"u","n":"No accent means \"or\". With an accent, où means \"where\"."},
+{"i":"la-famille","fr":"la famille","en":"the family","k":"f","ex":"Ma famille est grande.","xe":"My family is big.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"famij"},
+{"i":"la-mere","fr":"la mère","en":"the mother","k":"f","ex":"Ma mère s'appelle Anne.","xe":"My mother's name is Anne.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"mɛʁ"},
+{"i":"le-pere","fr":"le père","en":"the father","k":"m","ex":"Mon père travaille ici.","xe":"My father works here.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pɛʁ"},
+{"i":"les-parents","fr":"les parents","en":"the parents","k":"mp","ex":"Mes parents habitent à Lyon.","xe":"My parents live in Lyon.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-frere","fr":"le frère","en":"the brother","k":"m","ex":"J'ai un frère.","xe":"I have a brother.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"fʁɛʁ"},
+{"i":"la-soeur","fr":"la sœur","en":"the sister","k":"f","ex":"Ma sœur a vingt ans.","xe":"My sister is twenty.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"sœʁ"},
+{"i":"le-fils","fr":"le fils","en":"the son","k":"m","ex":"Leur fils est petit.","xe":"Their son is little.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"fis"},
+{"i":"la-fille","fr":"la fille","en":"the daughter, the girl","k":"f","ex":"La fille a un chat.","xe":"The girl has a cat.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"fij"},
+{"i":"le-garcon","fr":"le garçon","en":"the boy","k":"m","ex":"Le garçon mange une pomme.","xe":"The boy is eating an apple.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"gaʁsɔ̃"},
+{"i":"l-enfant","fr":"l'enfant","en":"the child","k":"mf","ex":"L'enfant dort.","xe":"The child is sleeping.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict"],"p":"ɑ̃fɑ̃","n":"Un enfant or une enfant, depending on the child."},
+{"i":"le-bebe","fr":"le bébé","en":"the baby","k":"m","ex":"Le bébé a faim.","xe":"The baby is hungry.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"bebe"},
+{"i":"le-mari","fr":"le mari","en":"the husband","k":"m","ex":"Son mari est français.","xe":"Her husband is French.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"maʁi"},
+{"i":"la-femme","fr":"la femme","en":"the woman, the wife","k":"f","ex":"Cette femme est médecin.","xe":"This woman is a doctor.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"fam"},
+{"i":"l-homme","fr":"l'homme","en":"the man","k":"m","ex":"Cet homme parle italien.","xe":"This man speaks Italian.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ɔm"},
+{"i":"le-grand-pere","fr":"le grand-père","en":"the grandfather","k":"m","ex":"Mon grand-père a un jardin.","xe":"My grandfather has a garden.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"la-grand-mere","fr":"la grand-mère","en":"the grandmother","k":"f","ex":"Ma grand-mère fait un gâteau.","xe":"My grandmother is making a cake.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"l-ami","fr":"l'ami","en":"the friend (male)","k":"m","ex":"Paul est mon ami.","xe":"Paul is my friend.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["FreeDict","Lefff","Lexique"],"p":"ami"},
+{"i":"l-amie","fr":"l'amie","en":"the friend (female)","k":"f","ex":"Marie est mon amie.","xe":"Marie is my friend.","u":"family","s":["FreeDict","WOLF","Wiktionary"],"g":["FreeDict","Lefff","Lexique"],"p":"ami","n":"Mon amie, not ma amie. Ma becomes mon before a vowel sound."},
+{"i":"les-gens","fr":"les gens","en":"the people","k":"mp","ex":"Les gens sont gentils ici.","xe":"People are nice here.","u":"family","s":["FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict"],"p":"ʒɑ̃"},
+{"i":"le-chien","fr":"le chien","en":"the dog","k":"m","ex":"Le chien est sous la table.","xe":"The dog is under the table.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["FreeDict","Lefff","Lexique"]},
+{"i":"le-chat","fr":"le chat","en":"the cat","k":"m","ex":"Mon chat est noir.","xe":"My cat is black.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʃa"},
+{"i":"l-anniversaire","fr":"l'anniversaire","en":"the birthday","k":"m","ex":"C'est mon anniversaire aujourd'hui.","xe":"Today is my birthday.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"anivɛʁsɛʁ"},
+{"i":"avoir-ans","fr":"avoir ... ans","en":"to be ... years old","k":"p","ex":"J'ai vingt et un ans.","xe":"I am twenty-one years old.","u":"family","s":["@law","@trans"],"n":"Age uses avoir. Never je suis vingt ans.","c":"J'ai vingt ans.~I am twenty years old."},
+{"i":"jeune","fr":"jeune","en":"young","k":"a","ex":"Il est très jeune.","xe":"He is very young.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"ʒœn"},
+{"i":"vieux","fr":"vieux","en":"old","k":"a","ex":"Mon chien est vieux.","xe":"My dog is old.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"vjø","f":"vieille","n":"Goes before the noun. Vieil before a masculine noun starting with a vowel sound."},
+{"i":"grand","fr":"grand","en":"big, tall","k":"a","ex":"Mon frère est grand.","xe":"My brother is tall.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"gʁɑ̃","f":"grande"},
+{"i":"petit","fr":"petit","en":"small, little","k":"a","ex":"J'ai une petite sœur.","xe":"I have a little sister.","u":"family","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"pəti","f":"petite"},
+{"i":"gentil","fr":"gentil","en":"kind, nice","k":"a","ex":"Ta mère est très gentille.","xe":"Your mother is very kind.","u":"family","s":["Apertium","FreeDict","Wiktionary"],"p":"ʒɑ̃ti","f":"gentille"},
+{"i":"aimer","fr":"aimer","en":"to like, to love","k":"v","ex":"J'aime ma famille.","xe":"I love my family.","u":"family","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"]},
+{"i":"la-maison","fr":"la maison","en":"the house, the home","k":"f","ex":"Nous sommes à la maison.","xe":"We are at home.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff"],"p":"mɛzɔ̃"},
+{"i":"l-appartement","fr":"l'appartement","en":"the apartment","k":"m","ex":"Mon appartement est petit.","xe":"My apartment is small.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"apaʁtəmɑ̃"},
+{"i":"la-chambre","fr":"la chambre","en":"the bedroom","k":"f","ex":"Il dort dans sa chambre.","xe":"He is sleeping in his bedroom.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʃɑ̃bʁ"},
+{"i":"la-cuisine","fr":"la cuisine","en":"the kitchen","k":"f","ex":"Le chat est dans la cuisine.","xe":"The cat is in the kitchen.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"kɥizin"},
+{"i":"la-salle-de-bains","fr":"la salle de bains","en":"the bathroom","k":"f","ex":"La salle de bains est à gauche.","xe":"The bathroom is on the left.","u":"home","s":["FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"a":["la salle de bain"]},
+{"i":"les-toilettes","fr":"les toilettes","en":"the toilet, the restroom","k":"fp","ex":"Où sont les toilettes ?","xe":"Where is the restroom?","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-salon","fr":"le salon","en":"the living room","k":"m","ex":"La télévision est dans le salon.","xe":"The television is in the living room.","u":"home","s":["Apertium","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"salɔ̃"},
+{"i":"la-porte","fr":"la porte","en":"the door","k":"f","ex":"La porte est ouverte.","xe":"The door is open.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pɔʁt"},
+{"i":"la-fenetre","fr":"la fenêtre","en":"the window","k":"f","ex":"Tu peux fermer la fenêtre ?","xe":"Can you close the window?","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"fənɛtʁ"},
+{"i":"le-lit","fr":"le lit","en":"the bed","k":"m","ex":"Le livre est sur le lit.","xe":"The book is on the bed.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"li"},
+{"i":"la-chaise","fr":"la chaise","en":"the chair","k":"f","ex":"Il y a quatre chaises.","xe":"There are four chairs.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʃɛz"},
+{"i":"la-cle","fr":"la clé","en":"the key","k":"f","ex":"Je cherche mes clés.","xe":"I'm looking for my keys.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"kle","a":["la clef"]},
+{"i":"le-jardin","fr":"le jardin","en":"the garden, the yard","k":"m","ex":"Les enfants jouent dans le jardin.","xe":"The children are playing in the yard.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʒaʁdɛ̃"},
+{"i":"le-voisin","fr":"le voisin","en":"the neighbor (male)","k":"m","ex":"Mon voisin a un chien.","xe":"My neighbor has a dog.","u":"home","s":["Apertium","FreeDict","WOLF"],"g":["FreeDict","Lefff","Lexique"],"p":"vwazɛ̃"},
+{"i":"il-y-a","fr":"il y a","en":"there is, there are","k":"p","ex":"Il y a un chat dans le jardin.","xe":"There is a cat in the garden.","u":"home","s":["FreeDict","@flcon"]},
+{"i":"dans","fr":"dans","en":"in, inside","k":"w","ex":"Les clés sont dans mon sac.","xe":"The keys are in my bag.","u":"home","s":["Apertium","FreeDict","WOLF"],"p":"dɑ̃"},
+{"i":"sur","fr":"sur","en":"on","k":"w","ex":"Le téléphone est sur la table.","xe":"The phone is on the table.","u":"home","s":["Apertium","FreeDict"],"p":"syʁ"},
+{"i":"sous","fr":"sous","en":"under","k":"w","ex":"Le chat dort sous le lit.","xe":"The cat sleeps under the bed.","u":"home","s":["Apertium","FreeDict"],"p":"su"},
+{"i":"devant","fr":"devant","en":"in front of","k":"w","ex":"La voiture est devant la maison.","xe":"The car is in front of the house.","u":"home","s":["Apertium","FreeDict","WOLF"],"p":"dəvɑ̃"},
+{"i":"derriere","fr":"derrière","en":"behind","k":"w","ex":"Le jardin est derrière la maison.","xe":"The garden is behind the house.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"dɛʁjɛʁ"},
+{"i":"chez","fr":"chez","en":"at the home of","k":"w","ex":"Je suis chez mon ami.","xe":"I'm at my friend's house.","u":"home","s":["FreeDict","@flcz"],"p":"ʃe"},
+{"i":"ici","fr":"ici","en":"here","k":"w","ex":"J'habite ici.","xe":"I live here.","u":"home","s":["Apertium","WOLF","Wiktionary"]},
+{"i":"la","fr":"là","en":"there","k":"w","ex":"Ton sac est là.","xe":"Your bag is there.","u":"home","s":["Apertium","FreeDict","WOLF"],"p":"la"},
+{"i":"nouveau","fr":"nouveau","en":"new","k":"a","ex":"J'ai un nouveau téléphone.","xe":"I have a new phone.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"nuvo","f":"nouvelle","n":"Goes before the noun. Nouvel before a masculine noun starting with a vowel sound."},
+{"i":"beau","fr":"beau","en":"beautiful, handsome","k":"a","ex":"C'est une belle maison.","xe":"It's a beautiful house.","u":"home","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"bo","f":"belle","n":"Goes before the noun. Bel before a masculine noun starting with a vowel sound."},
+{"i":"ouvrir","fr":"ouvrir","en":"to open","k":"v","ex":"J'ouvre la porte.","xe":"I'm opening the door.","u":"home","s":["Apertium","FreeDict","Verbiste","WOLF"],"p":"uvʁiʁ"},
+{"i":"fermer","fr":"fermer","en":"to close","k":"v","ex":"Je ferme la fenêtre.","xe":"I'm closing the window.","u":"home","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"fɛʁme"},
+{"i":"chercher","fr":"chercher","en":"to look for","k":"v","ex":"Qu'est-ce que tu cherches ?","xe":"What are you looking for?","u":"home","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"ʃɛʁʃe"},
+{"i":"trouver","fr":"trouver","en":"to find","k":"v","ex":"Je ne trouve pas mon téléphone.","xe":"I can't find my phone.","u":"home","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"tʁuve"},
+{"i":"le-pain","fr":"le pain","en":"the bread","k":"m","ex":"J'achète du pain.","xe":"I'm buying bread.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pɛ̃"},
+{"i":"la-baguette","fr":"la baguette","en":"the baguette","k":"f","ex":"Une baguette, s'il vous plaît.","xe":"A baguette, please.","u":"food","s":["WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"bagɛt"},
+{"i":"le-croissant","fr":"le croissant","en":"the croissant","k":"m","ex":"Je voudrais deux croissants.","xe":"I would like two croissants.","u":"food","s":["WOLF","Wiktionary"],"g":["Lefff","Lexique"]},
+{"i":"le-fromage","fr":"le fromage","en":"the cheese","k":"m","ex":"J'aime le fromage.","xe":"I like cheese.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"fʁomaʒ"},
+{"i":"le-beurre","fr":"le beurre","en":"the butter","k":"m","ex":"Le beurre est dans la cuisine.","xe":"The butter is in the kitchen.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"bœʁ"},
+{"i":"l-oeuf","fr":"l'œuf","en":"the egg","k":"m","ex":"Je mange un œuf.","xe":"I'm eating an egg.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"œf"},
+{"i":"la-viande","fr":"la viande","en":"the meat","k":"f","ex":"Je ne mange pas de viande.","xe":"I don't eat meat.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"vjɑ̃d"},
+{"i":"le-poulet","fr":"le poulet","en":"the chicken","k":"m","ex":"Elle prend du poulet.","xe":"She is having chicken.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pulɛ"},
+{"i":"le-poisson","fr":"le poisson","en":"the fish","k":"m","ex":"Le poisson est frais.","xe":"The fish is fresh.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pwasɔ̃"},
+{"i":"le-legume","fr":"le légume","en":"the vegetable","k":"m","ex":"Nous achetons des légumes.","xe":"We are buying vegetables.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lexique"],"p":"legym"},
+{"i":"le-fruit","fr":"le fruit","en":"the fruit","k":"m","ex":"Je mange un fruit le matin.","xe":"I eat a piece of fruit in the morning.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"fʁɥi"},
+{"i":"la-pomme","fr":"la pomme","en":"the apple","k":"f","ex":"Cette pomme est verte.","xe":"This apple is green.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pɔm"},
+{"i":"la-banane","fr":"la banane","en":"the banana","k":"f","ex":"Je voudrais trois bananes.","xe":"I would like three bananas.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"banan"},
+{"i":"la-tomate","fr":"la tomate","en":"the tomato","k":"f","ex":"Les tomates sont rouges.","xe":"The tomatoes are red.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"tomat"},
+{"i":"la-pomme-de-terre","fr":"la pomme de terre","en":"the potato","k":"f","ex":"Il y a des pommes de terre dans la soupe.","xe":"There are potatoes in the soup.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-riz","fr":"le riz","en":"the rice","k":"m","ex":"Je mange du riz avec du poulet.","xe":"I'm eating rice with chicken.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʁi"},
+{"i":"la-soupe","fr":"la soupe","en":"the soup","k":"f","ex":"La soupe est trop chaude.","xe":"The soup is too hot.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"sup"},
+{"i":"le-sel","fr":"le sel","en":"the salt","k":"m","ex":"Il n'y a pas assez de sel.","xe":"There isn't enough salt.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"sɛl"},
+{"i":"la-boulangerie","fr":"la boulangerie","en":"the bakery","k":"f","ex":"La boulangerie est ouverte.","xe":"The bakery is open.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"bulɑ̃ʒəʁi"},
+{"i":"le-marche","fr":"le marché","en":"the market","k":"m","ex":"Je vais au marché le samedi.","xe":"I go to the market on Saturdays.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"maʁʃe"},
+{"i":"le-supermarche","fr":"le supermarché","en":"the supermarket","k":"m","ex":"Le supermarché est fermé.","xe":"The supermarket is closed.","u":"food","s":["Apertium","WOLF","Wiktionary"],"g":["Apertium","Lefff","Lexique"]},
+{"i":"le-petit-dejeuner","fr":"le petit déjeuner","en":"the breakfast","k":"m","ex":"Je prends mon petit déjeuner à huit heures.","xe":"I have breakfast at eight o'clock.","u":"food","s":["FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-dejeuner","fr":"le déjeuner","en":"the lunch","k":"m","ex":"Le déjeuner est à midi.","xe":"Lunch is at noon.","u":"food","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"deʒœne"},
+{"i":"le-diner","fr":"le dîner","en":"the dinner","k":"m","ex":"Le dîner est prêt.","xe":"Dinner is ready.","u":"food","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"dine"},
+{"i":"acheter","fr":"acheter","en":"to buy","k":"v","ex":"J'achète des pommes.","xe":"I'm buying apples.","u":"food","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"]},
+{"i":"preferer","fr":"préférer","en":"to prefer","k":"v","ex":"Tu préfères le thé ou le café ?","xe":"Do you prefer tea or coffee?","u":"food","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"pʁefeʁe"},
+{"i":"payer","fr":"payer","en":"to pay","k":"v","ex":"Je peux payer par carte ?","xe":"Can I pay by card?","u":"food","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"]},
+{"i":"combien","fr":"combien","en":"how much, how many","k":"w","ex":"C'est combien ?","xe":"How much is it?","u":"food","s":["Apertium","FreeDict"]},
+{"i":"ca-coute-combien","fr":"ça coûte combien ?","en":"how much does it cost?","k":"p","ex":"Pardon, ça coûte combien ?","xe":"Excuse me, how much does it cost?","u":"food","s":["@lingo","@duo"],"a":["combien ça coûte ?"]},
+{"i":"cher","fr":"cher","en":"expensive","k":"a","ex":"Ce vin est trop cher.","xe":"This wine is too expensive.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"f":"chère"},
+{"i":"le-prix","fr":"le prix","en":"the price","k":"m","ex":"Quel est le prix ?","xe":"What is the price?","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pʁi"},
+{"i":"l-argent","fr":"l'argent","en":"the money","k":"m","ex":"Je n'ai pas d'argent.","xe":"I don't have any money.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"aʁʒɑ̃"},
+{"i":"assez","fr":"assez","en":"enough","k":"w","ex":"C'est assez, merci.","xe":"That's enough, thank you.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"ase"},
+{"i":"beaucoup","fr":"beaucoup","en":"a lot","k":"w","ex":"J'aime beaucoup ce fromage.","xe":"I like this cheese a lot.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"boku"},
+{"i":"trop","fr":"trop","en":"too, too much","k":"w","ex":"C'est trop cher.","xe":"It's too expensive.","u":"food","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"tʁo"},
+{"i":"un","fr":"un","en":"one","k":"n","ex":"Un café, s'il vous plaît.","xe":"One coffee, please.","u":"numbers","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"œ̃","f":"une","t":"num"},
+{"i":"deux","fr":"deux","en":"two","k":"n","ex":"J'ai deux chats.","xe":"I have two cats.","u":"numbers","s":["FreeDict","WOLF","Wiktionary"],"p":"dø","t":"num"},
+{"i":"trois","fr":"trois","en":"three","k":"n","ex":"Il est trois heures.","xe":"It's three o'clock.","u":"numbers","s":["FreeDict","WOLF","Wiktionary"],"p":"tʁwa","t":"num"},
+{"i":"quatre","fr":"quatre","en":"four","k":"n","ex":"Nous sommes quatre.","xe":"There are four of us.","u":"numbers","s":["FreeDict","WOLF"],"p":"katʁ","t":"num"},
+{"i":"cinq","fr":"cinq","en":"five","k":"n","ex":"Cinq euros, s'il vous plaît.","xe":"Five euros, please.","u":"numbers","s":["FreeDict","WOLF","Wiktionary"],"p":"sɛ̃k","t":"num"},
+{"i":"six","fr":"six","en":"six","k":"n","ex":"Il a six ans.","xe":"He is six years old.","u":"numbers","s":["FreeDict","WOLF","Wiktionary"],"p":"sis","t":"num"},
+{"i":"sept","fr":"sept","en":"seven","k":"n","ex":"Je me lève à sept heures.","xe":"I get up at seven o'clock.","u":"numbers","s":["FreeDict","WOLF"],"p":"sɛt","t":"num"},
+{"i":"huit","fr":"huit","en":"eight","k":"n","ex":"Le train part à huit heures.","xe":"The train leaves at eight o'clock.","u":"numbers","s":["FreeDict","WOLF","Wiktionary"],"t":"num"},
+{"i":"neuf","fr":"neuf","en":"nine","k":"n","ex":"Il est neuf heures.","xe":"It's nine o'clock.","u":"numbers","s":["FreeDict","WOLF","Wiktionary"],"p":"nœf","t":"num"},
+{"i":"dix","fr":"dix","en":"ten","k":"n","ex":"J'ai dix euros.","xe":"I have ten euros.","u":"numbers","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"dis","t":"num"},
+{"i":"onze","fr":"onze","en":"eleven","k":"n","ex":"Il est onze heures.","xe":"It's eleven o'clock.","u":"numbers","s":["Apertium","FreeDict","WOLF"],"p":"ɔ̃z","t":"num"},
+{"i":"douze","fr":"douze","en":"twelve","k":"n","ex":"Je voudrais douze œufs.","xe":"I would like twelve eggs.","u":"numbers","s":["Apertium","FreeDict","WOLF"],"p":"duz","t":"num"},
+{"i":"treize","fr":"treize","en":"thirteen","k":"n","ex":"Elle a treize ans.","xe":"She is thirteen.","u":"numbers","s":["Apertium","FreeDict","WOLF"],"p":"tʁɛz","t":"num"},
+{"i":"quatorze","fr":"quatorze","en":"fourteen","k":"n","ex":"Ça coûte quatorze euros.","xe":"It costs fourteen euros.","u":"numbers","s":["Apertium","FreeDict","WOLF"],"p":"katɔʁz","t":"num"},
+{"i":"quinze","fr":"quinze","en":"fifteen","k":"n","ex":"J'arrive dans quinze minutes.","xe":"I'll be there in fifteen minutes.","u":"numbers","s":["Apertium","FreeDict","WOLF"],"p":"kɛ̃z","t":"num"},
+{"i":"seize","fr":"seize","en":"sixteen","k":"n","ex":"Il a seize ans.","xe":"He is sixteen.","u":"numbers","s":["Apertium","FreeDict","WOLF"],"p":"sɛz","t":"num"},
+{"i":"dix-sept","fr":"dix-sept","en":"seventeen","k":"n","ex":"Ça coûte dix-sept euros.","xe":"It costs seventeen euros.","u":"numbers","s":["Apertium","FreeDict","WOLF"],"t":"num"},
+{"i":"dix-huit","fr":"dix-huit","en":"eighteen","k":"n","ex":"Ma sœur a dix-huit ans.","xe":"My sister is eighteen.","u":"numbers","s":["Apertium","FreeDict","WOLF"],"t":"num"},
+{"i":"dix-neuf","fr":"dix-neuf","en":"nineteen","k":"n","ex":"Il y a dix-neuf étudiants.","xe":"There are nineteen students.","u":"numbers","s":["Apertium","FreeDict","WOLF"],"t":"num"},
+{"i":"vingt","fr":"vingt","en":"twenty","k":"n","ex":"J'ai vingt ans.","xe":"I am twenty years old.","u":"numbers","s":["FreeDict","WOLF"],"p":"vɛ̃","t":"num"},
+{"i":"trente","fr":"trente","en":"thirty","k":"n","ex":"Il est huit heures trente.","xe":"It's eight thirty.","u":"numbers","s":["FreeDict","WOLF"],"p":"tʁɑ̃t","t":"num"},
+{"i":"quarante","fr":"quarante","en":"forty","k":"n","ex":"Mon père a quarante ans.","xe":"My father is forty.","u":"numbers","s":["FreeDict","WOLF"],"p":"kaʁɑ̃t","t":"num"},
+{"i":"cinquante","fr":"cinquante","en":"fifty","k":"n","ex":"Ça coûte cinquante euros.","xe":"It costs fifty euros.","u":"numbers","s":["FreeDict","WOLF"],"p":"sɛ̃kɑ̃t","t":"num"},
+{"i":"soixante","fr":"soixante","en":"sixty","k":"n","ex":"Une heure, c'est soixante minutes.","xe":"An hour is sixty minutes.","u":"numbers","s":["FreeDict","WOLF"],"p":"swasɑ̃t","t":"num"},
+{"i":"soixante-dix","fr":"soixante-dix","en":"seventy","k":"n","ex":"Ma grand-mère a soixante-dix ans.","xe":"My grandmother is seventy.","u":"numbers","s":["FreeDict","WOLF"],"p":"swasɑ̃tdis","n":"Literally sixty-ten. In Belgium and Switzerland you will hear septante.","t":"num"},
+{"i":"quatre-vingts","fr":"quatre-vingts","en":"eighty","k":"n","ex":"Ça coûte quatre-vingts euros.","xe":"It costs eighty euros.","u":"numbers","s":["FreeDict","WOLF"],"n":"Literally four twenties. The s drops when another number follows: quatre-vingt-deux.","t":"num","a":["quatre-vingt"]},
+{"i":"quatre-vingt-dix","fr":"quatre-vingt-dix","en":"ninety","k":"n","ex":"Il y a quatre-vingt-dix personnes.","xe":"There are ninety people.","u":"numbers","s":["FreeDict","WOLF"],"n":"Literally four-twenty-ten. In Belgium and Switzerland you will hear nonante.","t":"num"},
+{"i":"cent","fr":"cent","en":"one hundred","k":"n","ex":"J'ai cent euros.","xe":"I have one hundred euros.","u":"numbers","s":["FreeDict","WOLF"],"p":"sɑ̃","n":"Just cent, never un cent.","t":"num"},
+{"i":"premier","fr":"premier","en":"first","k":"a","ex":"C'est mon premier cours.","xe":"It's my first class.","u":"numbers","s":["Apertium","FreeDict","WOLF","Wiktionary"],"f":"première"},
+{"i":"l-euro","fr":"l'euro","en":"the euro","k":"m","ex":"Ça coûte un euro.","xe":"It costs one euro.","u":"numbers","s":["Apertium","WOLF","Wiktionary"],"g":["Apertium","Lefff","Lexique"]},
+{"i":"le-jour","fr":"le jour","en":"the day","k":"m","ex":"Il y a sept jours dans une semaine.","xe":"There are seven days in a week.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʒuʁ"},
+{"i":"la-semaine","fr":"la semaine","en":"the week","k":"f","ex":"Je travaille cette semaine.","xe":"I'm working this week.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"səmɛn"},
+{"i":"le-week-end","fr":"le week-end","en":"the weekend","k":"m","ex":"Bon week-end !","xe":"Have a good weekend!","u":"time","s":["Apertium","WOLF"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"wikɛnd"},
+{"i":"le-mois","fr":"le mois","en":"the month","k":"m","ex":"Janvier est un mois froid.","xe":"January is a cold month.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"mwa"},
+{"i":"l-annee","fr":"l'année","en":"the year","k":"f","ex":"Bonne année !","xe":"Happy New Year!","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","Lefff","Lexique"],"p":"ane"},
+{"i":"aujourd-hui","fr":"aujourd'hui","en":"today","k":"w","ex":"Aujourd'hui, c'est lundi.","xe":"Today is Monday.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"oʒuʁdɥi"},
+{"i":"demain","fr":"demain","en":"tomorrow","k":"w","ex":"Je travaille demain.","xe":"I'm working tomorrow.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"dəmɛ̃"},
+{"i":"hier","fr":"hier","en":"yesterday","k":"w","ex":"C'était hier.","xe":"It was yesterday.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"]},
+{"i":"maintenant","fr":"maintenant","en":"now","k":"w","ex":"Je mange maintenant.","xe":"I'm eating now.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"mɛ̃tənɑ̃"},
+{"i":"le-matin","fr":"le matin","en":"the morning","k":"m","ex":"Je bois du café le matin.","xe":"I drink coffee in the morning.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","Lefff","Lexique"],"p":"matɛ̃"},
+{"i":"l-apres-midi","fr":"l'après-midi","en":"the afternoon","k":"m","ex":"Je travaille l'après-midi.","xe":"I work in the afternoon.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict"]},
+{"i":"le-soir","fr":"le soir","en":"the evening","k":"m","ex":"Le soir, je regarde un film.","xe":"In the evening, I watch a movie.","u":"time","s":["FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"swaʁ"},
+{"i":"la-nuit","fr":"la nuit","en":"the night","k":"f","ex":"Bonne nuit !","xe":"Good night!","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"nɥi"},
+{"i":"l-heure","fr":"l'heure","en":"the hour, the time (of day)","k":"f","ex":"Quelle heure est-il ?","xe":"What time is it?","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"œʁ"},
+{"i":"la-minute","fr":"la minute","en":"the minute","k":"f","ex":"Une minute, s'il vous plaît.","xe":"One minute, please.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"minyt"},
+{"i":"midi","fr":"midi","en":"noon","k":"w","ex":"On mange à midi.","xe":"We eat at noon.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"midi"},
+{"i":"minuit","fr":"minuit","en":"midnight","k":"w","ex":"Il est minuit.","xe":"It's midnight.","u":"time","s":["Apertium","WOLF","Wiktionary"]},
+{"i":"lundi","fr":"lundi","en":"Monday","k":"w","ex":"Le magasin est fermé le lundi.","xe":"The store is closed on Mondays.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"n":"Days take no capital letter. Le lundi means every Monday.","t":"day"},
+{"i":"mardi","fr":"mardi","en":"Tuesday","k":"w","ex":"J'ai un examen mardi.","xe":"I have an exam on Tuesday.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"maʁdi","t":"day"},
+{"i":"mercredi","fr":"mercredi","en":"Wednesday","k":"w","ex":"À mercredi !","xe":"See you Wednesday!","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"mɛʁkʁədi","t":"day"},
+{"i":"jeudi","fr":"jeudi","en":"Thursday","k":"w","ex":"Jeudi, je vais au cinéma.","xe":"On Thursday, I'm going to the movies.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"ʒødi","t":"day"},
+{"i":"vendredi","fr":"vendredi","en":"Friday","k":"w","ex":"Vendredi soir, on sort.","xe":"Friday evening, we're going out.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"vɑ̃dʁədi","t":"day"},
+{"i":"samedi","fr":"samedi","en":"Saturday","k":"w","ex":"Je me lève tard le samedi.","xe":"I get up late on Saturdays.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"samədi","t":"day"},
+{"i":"dimanche","fr":"dimanche","en":"Sunday","k":"w","ex":"Dimanche, je me repose.","xe":"On Sunday, I rest.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"dimɑ̃ʃ","t":"day"},
+{"i":"janvier","fr":"janvier","en":"January","k":"w","ex":"Il fait froid en janvier.","xe":"It's cold in January.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"ʒɑ̃vje","n":"Months take no capital letter.","t":"month"},
+{"i":"fevrier","fr":"février","en":"February","k":"w","ex":"Février est un mois court.","xe":"February is a short month.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"t":"month"},
+{"i":"mars","fr":"mars","en":"March","k":"w","ex":"Mon anniversaire est en mars.","xe":"My birthday is in March.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"t":"month"},
+{"i":"avril","fr":"avril","en":"April","k":"w","ex":"Il pleut souvent en avril.","xe":"It often rains in April.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"avʁil","t":"month"},
+{"i":"mai","fr":"mai","en":"May","k":"w","ex":"Le premier mai est un jour férié.","xe":"May first is a public holiday.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"mɛ","t":"month"},
+{"i":"juin","fr":"juin","en":"June","k":"w","ex":"Les cours finissent en juin.","xe":"Classes end in June.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"ʒɥɛ̃","t":"month"},
+{"i":"juillet","fr":"juillet","en":"July","k":"w","ex":"Je suis en vacances en juillet.","xe":"I'm on vacation in July.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"ʒɥijɛ","t":"month"},
+{"i":"aout","fr":"août","en":"August","k":"w","ex":"Il fait chaud en août.","xe":"It's hot in August.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"ut","t":"month"},
+{"i":"septembre","fr":"septembre","en":"September","k":"w","ex":"Les cours commencent en septembre.","xe":"Classes start in September.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"sɛptɑ̃bʁ","t":"month"},
+{"i":"octobre","fr":"octobre","en":"October","k":"w","ex":"Nous sommes en octobre.","xe":"It's October.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"ɔktɔbʁ","t":"month"},
+{"i":"novembre","fr":"novembre","en":"November","k":"w","ex":"Il pleut en novembre.","xe":"It rains in November.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"novɑ̃bʁ","t":"month"},
+{"i":"decembre","fr":"décembre","en":"December","k":"w","ex":"Noël est en décembre.","xe":"Christmas is in December.","u":"time","s":["Apertium","CLDR","FreeDict","WOLF","Wiktionary"],"p":"desɑ̃bʁ","t":"month"},
+{"i":"toujours","fr":"toujours","en":"always, still","k":"w","ex":"Il est toujours en retard.","xe":"He is always late.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"tuʒuʁ"},
+{"i":"souvent","fr":"souvent","en":"often","k":"w","ex":"Je mange souvent ici.","xe":"I often eat here.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"suvɑ̃"},
+{"i":"parfois","fr":"parfois","en":"sometimes","k":"w","ex":"Je travaille parfois le dimanche.","xe":"I sometimes work on Sundays.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"paʁfwa"},
+{"i":"jamais","fr":"jamais","en":"never","k":"w","ex":"Je ne bois jamais de vin.","xe":"I never drink wine.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"ʒamɛ","n":"Used with ne, like pas: je ne bois jamais."},
+{"i":"avant","fr":"avant","en":"before","k":"w","ex":"Je me douche avant le petit déjeuner.","xe":"I shower before breakfast.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"avɑ̃"},
+{"i":"apres","fr":"après","en":"after","k":"w","ex":"Après le cours, je rentre.","xe":"After class, I go home.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"apʁɛ"},
+{"i":"tard","fr":"tard","en":"late","k":"w","ex":"Il est tard.","xe":"It's late.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"taʁ"},
+{"i":"tot","fr":"tôt","en":"early","k":"w","ex":"Je me lève tôt.","xe":"I get up early.","u":"time","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"to"},
+{"i":"quand","fr":"quand","en":"when","k":"w","ex":"Quand est-ce que tu arrives ?","xe":"When are you arriving?","u":"time","s":["Apertium","FreeDict"],"p":"kɑ̃"},
+{"i":"a-demain","fr":"à demain","en":"see you tomorrow","k":"p","ex":"Bonne nuit, à demain !","xe":"Good night, see you tomorrow!","u":"time","s":["@fld","@clem"]},
+{"i":"a-bientot","fr":"à bientôt","en":"see you soon","k":"p","ex":"Au revoir, à bientôt !","xe":"Goodbye, see you soon!","u":"time","s":["@omni","@lingo"]},
+{"i":"bonne-journee","fr":"bonne journée","en":"have a good day","k":"p","ex":"Merci, bonne journée !","xe":"Thank you, have a good day!","u":"time","s":["@berl","@flu"]},
+{"i":"la-rue","fr":"la rue","en":"the street","k":"f","ex":"J'habite dans cette rue.","xe":"I live on this street.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʁy"},
+{"i":"la-place","fr":"la place","en":"the square, the seat","k":"f","ex":"Le marché est sur la place.","xe":"The market is in the square.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"plas"},
+{"i":"la-gare","fr":"la gare","en":"the train station","k":"f","ex":"La gare est près d'ici.","xe":"The train station is near here.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"gaʁ"},
+{"i":"le-train","fr":"le train","en":"the train","k":"m","ex":"Je prends le train à midi.","xe":"I'm taking the train at noon.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"tʁɛ̃"},
+{"i":"le-bus","fr":"le bus","en":"the bus","k":"m","ex":"Le bus arrive.","xe":"The bus is coming.","u":"city","s":["Apertium","WOLF","Wiktionary"],"g":["Apertium","Lefff","Lexique"]},
+{"i":"le-metro","fr":"le métro","en":"the subway","k":"m","ex":"Je vais au travail en métro.","xe":"I go to work by subway.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"metʁo"},
+{"i":"la-voiture","fr":"la voiture","en":"the car","k":"f","ex":"Ma voiture est rouge.","xe":"My car is red.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff"],"p":"vwatyʁ"},
+{"i":"le-velo","fr":"le vélo","en":"the bike","k":"m","ex":"J'ai un vélo bleu.","xe":"I have a blue bike.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"velo"},
+{"i":"l-avion","fr":"l'avion","en":"the plane","k":"m","ex":"L'avion part à dix heures.","xe":"The plane leaves at ten o'clock.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"avjɔ̃"},
+{"i":"l-aeroport","fr":"l'aéroport","en":"the airport","k":"m","ex":"Nous arrivons à l'aéroport.","xe":"We are arriving at the airport.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-billet","fr":"le billet","en":"the ticket","k":"m","ex":"Je voudrais un billet pour Paris.","xe":"I would like a ticket to Paris.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"bijɛ"},
+{"i":"la-banque","fr":"la banque","en":"the bank","k":"f","ex":"La banque est à côté de la poste.","xe":"The bank is next to the post office.","u":"city","s":["FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"bɑ̃k"},
+{"i":"la-poste","fr":"la poste","en":"the post office","k":"f","ex":"Où est la poste ?","xe":"Where is the post office?","u":"city","s":["FreeDict","@lpost"],"g":["@lpost","FreeDict"],"p":"pɔst"},
+{"i":"la-pharmacie","fr":"la pharmacie","en":"the pharmacy","k":"f","ex":"Je vais à la pharmacie.","xe":"I'm going to the pharmacy.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"faʁmasi"},
+{"i":"l-hopital","fr":"l'hôpital","en":"the hospital","k":"m","ex":"L'hôpital est loin d'ici.","xe":"The hospital is far from here.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"opital"},
+{"i":"l-ecole","fr":"l'école","en":"the school","k":"f","ex":"Les enfants vont à l'école.","xe":"The children go to school.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ekɔl"},
+{"i":"le-musee","fr":"le musée","en":"the museum","k":"m","ex":"Le musée est fermé le mardi.","xe":"The museum is closed on Tuesdays.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"myze","n":"Masculine, even though it ends in -ée."},
+{"i":"le-parc","fr":"le parc","en":"the park","k":"m","ex":"On va au parc ?","xe":"Shall we go to the park?","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"paʁk"},
+{"i":"l-hotel","fr":"l'hôtel","en":"the hotel","k":"m","ex":"L'hôtel est près de la gare.","xe":"The hotel is near the station.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"otɛl"},
+{"i":"le-restaurant","fr":"le restaurant","en":"the restaurant","k":"m","ex":"Ce restaurant est très bon.","xe":"This restaurant is very good.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-cinema","fr":"le cinéma","en":"the movie theater","k":"m","ex":"Je vais au cinéma ce soir.","xe":"I'm going to the movies tonight.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"sinema"},
+{"i":"la-bibliotheque","fr":"la bibliothèque","en":"the library","k":"f","ex":"J'étudie à la bibliothèque.","xe":"I study at the library.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"n":"False friend alert: la librairie is a bookstore, not a library."},
+{"i":"la-librairie","fr":"la librairie","en":"the bookstore","k":"f","ex":"J'achète un livre à la librairie.","xe":"I'm buying a book at the bookstore.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"n":"Not a library. The library is la bibliothèque."},
+{"i":"le-pont","fr":"le pont","en":"the bridge","k":"m","ex":"Le pont est très vieux.","xe":"The bridge is very old.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pɔ̃"},
+{"i":"ou-where","fr":"où","en":"where","k":"w","ex":"Où est la gare ?","xe":"Where is the train station?","u":"city","s":["Apertium","FreeDict"],"p":"u","n":"The accent matters. Without it, ou means \"or\"."},
+{"i":"a-droite","fr":"à droite","en":"on the right, to the right","k":"p","ex":"Tournez à droite.","xe":"Turn right.","u":"city","s":["@fludir","@glos"]},
+{"i":"a-gauche","fr":"à gauche","en":"on the left, to the left","k":"p","ex":"La banque est à gauche.","xe":"The bank is on the left.","u":"city","s":["@fludir","@glos"]},
+{"i":"tout-droit","fr":"tout droit","en":"straight ahead","k":"p","ex":"Allez tout droit.","xe":"Go straight ahead.","u":"city","s":["@fludir","@glos"]},
+{"i":"pres-de","fr":"près de","en":"near, close to","k":"p","ex":"J'habite près de la gare.","xe":"I live near the train station.","u":"city","s":["FreeDict","@fludir"]},
+{"i":"loin-de","fr":"loin de","en":"far from","k":"p","ex":"C'est loin de la ville.","xe":"It's far from the city.","u":"city","s":["@fludir","Apertium"]},
+{"i":"a-cote-de","fr":"à côté de","en":"next to","k":"p","ex":"Le café est à côté de la banque.","xe":"The café is next to the bank.","u":"city","s":["@fludir","@story"]},
+{"i":"a-pied","fr":"à pied","en":"on foot","k":"p","ex":"Je vais à l'école à pied.","xe":"I go to school on foot.","u":"city","s":["@glos","@story"]},
+{"i":"aller","fr":"aller","en":"to go","k":"v","ex":"Je vais à Paris demain.","xe":"I'm going to Paris tomorrow.","u":"city","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"ale"},
+{"i":"venir","fr":"venir","en":"to come","k":"v","ex":"Tu viens avec nous ?","xe":"Are you coming with us?","u":"city","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"vəniʁ"},
+{"i":"partir","fr":"partir","en":"to leave","k":"v","ex":"Le train part maintenant.","xe":"The train is leaving now.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"paʁtiʁ"},
+{"i":"arriver","fr":"arriver","en":"to arrive","k":"v","ex":"J'arrive à midi.","xe":"I'm arriving at noon.","u":"city","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"aʁive"},
+{"i":"tourner","fr":"tourner","en":"to turn","k":"v","ex":"Vous tournez à gauche.","xe":"You turn left.","u":"city","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"tuʁne"},
+{"i":"attendre","fr":"attendre","en":"to wait (for)","k":"v","ex":"J'attends le bus.","xe":"I'm waiting for the bus.","u":"city","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"atɑ̃dʁ","n":"No word for \"for\": j'attends le bus."},
+{"i":"le-magasin","fr":"le magasin","en":"the store","k":"m","ex":"Ce magasin est cher.","xe":"This store is expensive.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"magazɛ̃"},
+{"i":"le-vetement","fr":"le vêtement","en":"the item of clothing","k":"m","ex":"J'aime ce vêtement.","xe":"I like this piece of clothing.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"vɛtəmɑ̃"},
+{"i":"le-pantalon","fr":"le pantalon","en":"the pants","k":"m","ex":"Ce pantalon est trop grand.","xe":"These pants are too big.","u":"clothes","s":["Apertium","FreeDict","WOLF"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pɑ̃talɔ̃","n":"Singular in French: un pantalon is one pair of pants."},
+{"i":"la-chemise","fr":"la chemise","en":"the shirt","k":"f","ex":"Il porte une chemise blanche.","xe":"He is wearing a white shirt.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʃəmiz","t":"clo"},
+{"i":"le-tee-shirt","fr":"le tee-shirt","en":"the T-shirt","k":"m","ex":"Mon tee-shirt est noir.","xe":"My T-shirt is black.","u":"clothes","s":["WOLF","Wiktionary"],"g":["Lefff","Lexique"],"t":"clo","a":["le t-shirt"]},
+{"i":"la-robe","fr":"la robe","en":"the dress","k":"f","ex":"Cette robe est jolie.","xe":"This dress is pretty.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʁɔb","t":"clo"},
+{"i":"la-jupe","fr":"la jupe","en":"the skirt","k":"f","ex":"Elle cherche une jupe verte.","xe":"She is looking for a green skirt.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʒyp","t":"clo"},
+{"i":"la-veste","fr":"la veste","en":"the jacket","k":"f","ex":"Tu as une belle veste.","xe":"You have a nice jacket.","u":"clothes","s":["FreeDict","WOLF","Wiktionary"],"g":["FreeDict","Lefff","Lexique"],"p":"vɛst","t":"clo"},
+{"i":"le-manteau","fr":"le manteau","en":"the coat","k":"m","ex":"Il fait froid, prends ton manteau.","xe":"It's cold, take your coat.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","Lefff","Lexique"],"p":"mɑ̃to","t":"clo"},
+{"i":"la-chaussure","fr":"la chaussure","en":"the shoe","k":"f","ex":"Mes chaussures sont noires.","xe":"My shoes are black.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʃosyʁ","t":"clo"},
+{"i":"la-chaussette","fr":"la chaussette","en":"the sock","k":"f","ex":"Où sont mes chaussettes ?","xe":"Where are my socks?","u":"clothes","s":["Apertium","FreeDict","WOLF"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʃosɛt","t":"clo"},
+{"i":"le-chapeau","fr":"le chapeau","en":"the hat","k":"m","ex":"Elle porte un grand chapeau.","xe":"She is wearing a big hat.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʃapo","t":"clo"},
+{"i":"le-sac","fr":"le sac","en":"the bag","k":"m","ex":"Mon sac est sur la chaise.","xe":"My bag is on the chair.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"sak"},
+{"i":"les-lunettes","fr":"les lunettes","en":"the glasses","k":"fp","ex":"Je cherche mes lunettes.","xe":"I'm looking for my glasses.","u":"clothes","s":["FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"lynɛt"},
+{"i":"la-taille","fr":"la taille","en":"the size","k":"f","ex":"Quelle est votre taille ?","xe":"What is your size?","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"taj"},
+{"i":"porter","fr":"porter","en":"to wear, to carry","k":"v","ex":"Elle porte une robe rouge.","xe":"She is wearing a red dress.","u":"clothes","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"]},
+{"i":"essayer","fr":"essayer","en":"to try","k":"v","ex":"Je peux essayer cette veste ?","xe":"Can I try on this jacket?","u":"clothes","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"eseje"},
+{"i":"rouge","fr":"rouge","en":"red","k":"a","ex":"J'ai une voiture rouge.","xe":"I have a red car.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"ʁuʒ","t":"col"},
+{"i":"bleu","fr":"bleu","en":"blue","k":"a","ex":"Le ciel est bleu.","xe":"The sky is blue.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"blø","f":"bleue","t":"col"},
+{"i":"vert","fr":"vert","en":"green","k":"a","ex":"La porte est verte.","xe":"The door is green.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"vɛʁ","f":"verte","t":"col"},
+{"i":"jaune","fr":"jaune","en":"yellow","k":"a","ex":"Le soleil est jaune.","xe":"The sun is yellow.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"ʒon","t":"col"},
+{"i":"noir","fr":"noir","en":"black","k":"a","ex":"Je bois mon café noir.","xe":"I drink my coffee black.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"nwaʁ","f":"noire","t":"col"},
+{"i":"blanc","fr":"blanc","en":"white","k":"a","ex":"Le chat est blanc.","xe":"The cat is white.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"blɑ̃","f":"blanche","t":"col"},
+{"i":"gris","fr":"gris","en":"gray","k":"a","ex":"Le ciel est gris aujourd'hui.","xe":"The sky is gray today.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"gʁi","f":"grise","t":"col"},
+{"i":"marron","fr":"marron","en":"brown","k":"a","ex":"J'ai les yeux marron.","xe":"I have brown eyes.","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"maʁɔ̃","n":"Never changes: des chaussures marron.","t":"col"},
+{"i":"joli","fr":"joli","en":"pretty","k":"a","ex":"C'est une jolie robe.","xe":"It's a pretty dress.","u":"clothes","s":["Apertium","FreeDict","Wiktionary"],"f":"jolie"},
+{"i":"aussi","fr":"aussi","en":"also, too","k":"w","ex":"Moi aussi !","xe":"Me too!","u":"clothes","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"osi"},
+{"i":"mais","fr":"mais","en":"but","k":"w","ex":"C'est joli, mais c'est cher.","xe":"It's pretty, but it's expensive.","u":"clothes","s":["Apertium","FreeDict","WOLF"],"p":"mɛ"},
+{"i":"le-travail","fr":"le travail","en":"the work, the job","k":"m","ex":"J'aime mon travail.","xe":"I like my job.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"tʁavaj"},
+{"i":"le-bureau","fr":"le bureau","en":"the office, the desk","k":"m","ex":"Je suis au bureau.","xe":"I'm at the office.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"byʁo"},
+{"i":"l-etudiant","fr":"l'étudiant","en":"the student (male)","k":"m","ex":"Il est étudiant.","xe":"He is a student.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"etydjɑ̃","n":"No article after il est or elle est with a job or role: elle est étudiante."},
+{"i":"le-professeur","fr":"le professeur","en":"the teacher, the professor","k":"m","ex":"Le professeur parle trop vite.","xe":"The teacher speaks too fast.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff"],"p":"pʁofɛsœʁ"},
+{"i":"l-universite","fr":"l'université","en":"the university","k":"f","ex":"J'étudie à l'université.","xe":"I study at the university.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ynivɛʁsite"},
+{"i":"le-cours","fr":"le cours","en":"the class, the course","k":"m","ex":"Le cours commence à neuf heures.","xe":"Class starts at nine o'clock.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff"],"p":"kuʁ"},
+{"i":"l-examen","fr":"l'examen","en":"the exam","k":"m","ex":"L'examen est difficile.","xe":"The exam is difficult.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"les-devoirs","fr":"les devoirs","en":"the homework","k":"mp","ex":"Je fais mes devoirs.","xe":"I'm doing my homework.","u":"work","s":["Apertium","WOLF"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-livre","fr":"le livre","en":"the book","k":"m","ex":"Ce livre est intéressant.","xe":"This book is interesting.","u":"work","s":["Apertium","@itdem"],"g":["Apertium","FreeDict"],"p":"livʁ"},
+{"i":"le-cahier","fr":"le cahier","en":"the notebook","k":"m","ex":"J'écris dans mon cahier.","xe":"I write in my notebook.","u":"work","s":["FreeDict","WOLF","Wiktionary"],"g":["Apertium","Lefff","Lexique"],"p":"kaje"},
+{"i":"le-stylo","fr":"le stylo","en":"the pen","k":"m","ex":"Tu as un stylo ?","xe":"Do you have a pen?","u":"work","s":["WOLF","Wiktionary"],"g":["FreeDict","Lefff","Lexique"],"p":"stilo"},
+{"i":"l-ordinateur","fr":"l'ordinateur","en":"the computer","k":"m","ex":"Je travaille sur mon ordinateur.","xe":"I work on my computer.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-telephone","fr":"le téléphone","en":"the phone","k":"m","ex":"Où est mon téléphone ?","xe":"Where is my phone?","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"telefɔn"},
+{"i":"la-question","fr":"la question","en":"the question","k":"f","ex":"J'ai une question.","xe":"I have a question.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"kɛstjɔ̃"},
+{"i":"la-reponse","fr":"la réponse","en":"the answer","k":"f","ex":"Quelle est la réponse ?","xe":"What is the answer?","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʁepɔ̃s"},
+{"i":"le-mot","fr":"le mot","en":"the word","k":"m","ex":"Je ne comprends pas ce mot.","xe":"I don't understand this word.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"mo"},
+{"i":"la-reunion","fr":"la réunion","en":"the meeting","k":"f","ex":"J'ai une réunion à dix heures.","xe":"I have a meeting at ten o'clock.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʁeynjɔ̃"},
+{"i":"travailler","fr":"travailler","en":"to work","k":"v","ex":"Je travaille le matin.","xe":"I work in the morning.","u":"work","s":["Apertium","FreeDict","Verbiste","WOLF"],"p":"tʁavaje"},
+{"i":"etudier","fr":"étudier","en":"to study","k":"v","ex":"J'étudie le français.","xe":"I study French.","u":"work","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"etydje"},
+{"i":"apprendre","fr":"apprendre","en":"to learn","k":"v","ex":"Nous apprenons le français.","xe":"We are learning French.","u":"work","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"apʁɑ̃dʁ"},
+{"i":"lire","fr":"lire","en":"to read","k":"v","ex":"Je lis un livre.","xe":"I'm reading a book.","u":"work","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"liʁ"},
+{"i":"ecrire","fr":"écrire","en":"to write","k":"v","ex":"Tu écris un message ?","xe":"Are you writing a message?","u":"work","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"ekʁiʁ"},
+{"i":"savoir","fr":"savoir","en":"to know (a fact)","k":"v","ex":"Je sais où il habite.","xe":"I know where he lives.","u":"work","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"savwaʁ"},
+{"i":"facile","fr":"facile","en":"easy","k":"a","ex":"C'est un exercice facile.","xe":"It's an easy exercise.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"fasil"},
+{"i":"difficile","fr":"difficile","en":"difficult, hard","k":"a","ex":"La question est difficile.","xe":"The question is difficult.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"difisil"},
+{"i":"important","fr":"important","en":"important","k":"a","ex":"C'est très important.","xe":"It's very important.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"ɛ̃pɔʁtɑ̃","f":"importante"},
+{"i":"interessant","fr":"intéressant","en":"interesting","k":"a","ex":"Le cours est intéressant.","xe":"The class is interesting.","u":"work","s":["Apertium","FreeDict","WOLF","Wiktionary"],"f":"intéressante"},
+{"i":"pourquoi","fr":"pourquoi","en":"why","k":"w","ex":"Pourquoi est-ce que tu apprends le français ?","xe":"Why are you learning French?","u":"work","s":["Apertium","FreeDict","WOLF"],"p":"puʁkwa"},
+{"i":"parce-que","fr":"parce que","en":"because","k":"w","ex":"Parce que j'aime la France.","xe":"Because I love France.","u":"work","s":["Apertium","FreeDict"]},
+{"i":"comment","fr":"comment","en":"how","k":"w","ex":"Comment ça va ?","xe":"How are you?","u":"work","s":["Apertium","FreeDict"]},
+{"i":"je-ne-sais-pas","fr":"je ne sais pas","en":"I don't know","k":"p","ex":"Pardon, je ne sais pas.","xe":"Sorry, I don't know.","u":"work","s":["@omni","@busuu"]},
+{"i":"je-ne-comprends-pas","fr":"je ne comprends pas","en":"I don't understand","k":"p","ex":"Excusez-moi, je ne comprends pas.","xe":"Excuse me, I don't understand.","u":"work","s":["@omni","@busuu"]},
+{"i":"vous-pouvez-repeter","fr":"vous pouvez répéter ?","en":"can you repeat that? (formal)","k":"p","ex":"Pardon, vous pouvez répéter ?","xe":"Sorry, can you repeat that?","u":"work","s":["@flu","@berl"],"a":["pouvez-vous répéter ?"]},
+{"i":"faire","fr":"faire","en":"to do, to make","k":"v","ex":"Qu'est-ce que tu fais ?","xe":"What are you doing?","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"fɛʁ"},
+{"i":"se-reveiller","fr":"se réveiller","en":"to wake up","k":"v","ex":"Je me réveille à six heures.","xe":"I wake up at six o'clock.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"ʁeveje"},
+{"i":"se-lever","fr":"se lever","en":"to get up","k":"v","ex":"Je me lève tôt.","xe":"I get up early.","u":"routine","s":["WOLF","Wiktionary"],"p":"ləve"},
+{"i":"se-doucher","fr":"se doucher","en":"to take a shower","k":"v","ex":"Il se douche le matin.","xe":"He showers in the morning.","u":"routine","s":["@fl","@ros"]},
+{"i":"s-habiller","fr":"s'habiller","en":"to get dressed","k":"v","ex":"Je m'habille vite.","xe":"I get dressed quickly.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"abije"},
+{"i":"se-coucher","fr":"se coucher","en":"to go to bed","k":"v","ex":"Elle se couche tard.","xe":"She goes to bed late.","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"kuʃe"},
+{"i":"dormir","fr":"dormir","en":"to sleep","k":"v","ex":"Le bébé dort.","xe":"The baby is sleeping.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"dɔʁmiʁ"},
+{"i":"rentrer","fr":"rentrer","en":"to go home, to come back","k":"v","ex":"Je rentre à six heures.","xe":"I get home at six o'clock.","u":"routine","s":["Apertium","Verbiste","WOLF"]},
+{"i":"sortir","fr":"sortir","en":"to go out","k":"v","ex":"On sort ce soir ?","xe":"Are we going out tonight?","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"sɔʁtiʁ"},
+{"i":"rester","fr":"rester","en":"to stay","k":"v","ex":"Je reste à la maison.","xe":"I'm staying home.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"ʁɛste"},
+{"i":"regarder","fr":"regarder","en":"to watch, to look at","k":"v","ex":"Nous regardons un film.","xe":"We are watching a movie.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"ʁəgaʁde"},
+{"i":"ecouter","fr":"écouter","en":"to listen (to)","k":"v","ex":"J'écoute de la musique.","xe":"I'm listening to music.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"ekute"},
+{"i":"jouer","fr":"jouer","en":"to play","k":"v","ex":"Il joue avec son chien.","xe":"He is playing with his dog.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"]},
+{"i":"faire-les-courses","fr":"faire les courses","en":"to go grocery shopping","k":"p","ex":"Je fais les courses le samedi.","xe":"I go grocery shopping on Saturdays.","u":"routine","s":["@fl","@flch"]},
+{"i":"commencer","fr":"commencer","en":"to start, to begin","k":"v","ex":"Le film commence à huit heures.","xe":"The movie starts at eight o'clock.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"]},
+{"i":"finir","fr":"finir","en":"to finish","k":"v","ex":"Je finis mon travail à cinq heures.","xe":"I finish work at five o'clock.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"finiʁ"},
+{"i":"pouvoir","fr":"pouvoir","en":"can, to be able to","k":"v","ex":"Tu peux m'aider ?","xe":"Can you help me?","u":"routine","s":["Apertium","FreeDict","WOLF"],"p":"puvwaʁ"},
+{"i":"devoir","fr":"devoir","en":"must, to have to","k":"v","ex":"Je dois partir.","xe":"I have to leave.","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"dəvwaʁ"},
+{"i":"aider","fr":"aider","en":"to help","k":"v","ex":"Je peux vous aider ?","xe":"Can I help you?","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"]},
+{"i":"demander","fr":"demander","en":"to ask (for)","k":"v","ex":"Il demande l'addition.","xe":"He is asking for the check.","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"dəmɑ̃de","n":"Not \"to demand\". It simply means to ask."},
+{"i":"dire","fr":"dire","en":"to say, to tell","k":"v","ex":"Qu'est-ce que tu dis ?","xe":"What are you saying?","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"diʁ"},
+{"i":"voir","fr":"voir","en":"to see","k":"v","ex":"Je vois mes amis le week-end.","xe":"I see my friends on weekends.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"vwaʁ"},
+{"i":"donner","fr":"donner","en":"to give","k":"v","ex":"Elle donne un livre à Paul.","xe":"She is giving a book to Paul.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"]},
+{"i":"penser","fr":"penser","en":"to think","k":"v","ex":"Je pense que oui.","xe":"I think so.","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"pɑ̃se"},
+{"i":"oublier","fr":"oublier","en":"to forget","k":"v","ex":"N'oublie pas tes clés !","xe":"Don't forget your keys!","u":"routine","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"]},
+{"i":"le-film","fr":"le film","en":"the movie","k":"m","ex":"C'est un bon film.","xe":"It's a good movie.","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"film"},
+{"i":"la-musique","fr":"la musique","en":"the music","k":"f","ex":"J'aime cette musique.","xe":"I like this music.","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"myzik"},
+{"i":"la-television","fr":"la télévision","en":"the television","k":"f","ex":"Il regarde la télévision.","xe":"He is watching television.","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-sport","fr":"le sport","en":"the sport, sports","k":"m","ex":"Je fais du sport le lundi.","xe":"I play sports on Mondays.","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"spɔʁ"},
+{"i":"fatigue","fr":"fatigué","en":"tired","k":"a","ex":"Je suis fatigué ce soir.","xe":"I'm tired tonight.","u":"routine","s":["FreeDict","WOLF","Wiktionary"],"p":"fatige","f":"fatiguée"},
+{"i":"content","fr":"content","en":"happy, pleased","k":"a","ex":"Je suis content d'être ici.","xe":"I'm happy to be here.","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"kɔ̃tɑ̃","f":"contente"},
+{"i":"triste","fr":"triste","en":"sad","k":"a","ex":"Pourquoi est-ce que tu es triste ?","xe":"Why are you sad?","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"tʁist"},
+{"i":"pret","fr":"prêt","en":"ready","k":"a","ex":"Tu es prêt ?","xe":"Are you ready?","u":"routine","s":["FreeDict","WOLF","Wiktionary"],"p":"pʁɛ","f":"prête"},
+{"i":"d-abord","fr":"d'abord","en":"first (of all)","k":"w","ex":"D'abord, je bois un café.","xe":"First, I drink a coffee.","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"dabɔʁ"},
+{"i":"ensuite","fr":"ensuite","en":"then, next","k":"w","ex":"Ensuite, je vais au travail.","xe":"Then, I go to work.","u":"routine","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"ɑ̃sɥit"},
+{"i":"bonne-nuit","fr":"bonne nuit","en":"good night","k":"p","ex":"Je suis fatigué, bonne nuit !","xe":"I'm tired, good night!","u":"routine","s":["FreeDict","WOLF"]},
+{"i":"il-fait-beau","fr":"il fait beau","en":"the weather is nice","k":"p","ex":"Il fait beau aujourd'hui.","xe":"The weather is nice today.","u":"body","s":["@wom","@wlaw"]},
+{"i":"il-fait-chaud","fr":"il fait chaud","en":"it's hot (weather)","k":"p","ex":"Il fait chaud en été.","xe":"It's hot in summer.","u":"body","s":["@wom","@wlaw"]},
+{"i":"il-fait-froid","fr":"il fait froid","en":"it's cold (weather)","k":"p","ex":"Il fait froid en hiver.","xe":"It's cold in winter.","u":"body","s":["@wom","@wlaw"]},
+{"i":"il-pleut","fr":"il pleut","en":"it's raining","k":"p","ex":"Il pleut, prends ta veste.","xe":"It's raining, take your jacket.","u":"body","s":["@wom","@wlaw"]},
+{"i":"il-neige","fr":"il neige","en":"it's snowing","k":"p","ex":"Il neige à la montagne.","xe":"It's snowing in the mountains.","u":"body","s":["@wom","@wlaw"]},
+{"i":"le-soleil","fr":"le soleil","en":"the sun","k":"m","ex":"J'aime le soleil.","xe":"I like the sun.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"la-pluie","fr":"la pluie","en":"the rain","k":"f","ex":"Je n'aime pas la pluie.","xe":"I don't like the rain.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"plɥi"},
+{"i":"la-neige","fr":"la neige","en":"the snow","k":"f","ex":"La neige est blanche.","xe":"The snow is white.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"nɛʒ"},
+{"i":"le-vent","fr":"le vent","en":"the wind","k":"m","ex":"Le vent est froid.","xe":"The wind is cold.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"vɑ̃"},
+{"i":"le-printemps","fr":"le printemps","en":"the spring","k":"m","ex":"Il fait beau au printemps.","xe":"The weather is nice in spring.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"pʁɛ̃tɑ̃","t":"sea"},
+{"i":"l-ete","fr":"l'été","en":"the summer","k":"m","ex":"Je voyage en été.","xe":"I travel in summer.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ete","n":"Masculine, even though most words in -té are feminine.","t":"sea"},
+{"i":"l-automne","fr":"l'automne","en":"the fall, the autumn","k":"m","ex":"Il pleut en automne.","xe":"It rains in the fall.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"otɔn","t":"sea"},
+{"i":"l-hiver","fr":"l'hiver","en":"the winter","k":"m","ex":"L'hiver est froid ici.","xe":"Winter is cold here.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"t":"sea"},
+{"i":"avoir-chaud","fr":"avoir chaud","en":"to be hot (a person)","k":"p","ex":"J'ai chaud, tu peux ouvrir la fenêtre ?","xe":"I'm hot, can you open the window?","u":"body","s":["@utav","@law"],"n":"Never je suis chaud. That one has a sexual meaning."},
+{"i":"avoir-froid","fr":"avoir froid","en":"to be cold (a person)","k":"p","ex":"Tu as froid ? Prends mon pull.","xe":"Are you cold? Take my sweater.","u":"body","s":["@utav","@law"]},
+{"i":"avoir-peur","fr":"avoir peur","en":"to be afraid","k":"p","ex":"Il a peur des chiens.","xe":"He is afraid of dogs.","u":"body","s":["@utav","@law"]},
+{"i":"avoir-besoin-de","fr":"avoir besoin de","en":"to need","k":"p","ex":"J'ai besoin d'un médecin.","xe":"I need a doctor.","u":"body","s":["FreeDict","WOLF","Wiktionary"]},
+{"i":"la-tete","fr":"la tête","en":"the head","k":"f","ex":"J'ai mal à la tête.","xe":"I have a headache.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"tɛt","n":"Use the article, not \"my\": j'ai mal à la tête.","t":"bod"},
+{"i":"la-main","fr":"la main","en":"the hand","k":"f","ex":"Donne-moi ta main.","xe":"Give me your hand.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff"],"p":"mɛ̃","t":"bod"},
+{"i":"le-bras","fr":"le bras","en":"the arm","k":"m","ex":"J'ai mal au bras.","xe":"My arm hurts.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"bʁa","t":"bod"},
+{"i":"la-jambe","fr":"la jambe","en":"the leg","k":"f","ex":"Il a mal à la jambe.","xe":"His leg hurts.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ʒɑ̃b","t":"bod"},
+{"i":"le-pied","fr":"le pied","en":"the foot","k":"m","ex":"J'ai mal au pied.","xe":"My foot hurts.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","Lexique"],"t":"bod"},
+{"i":"le-dos","fr":"le dos","en":"the back","k":"m","ex":"Mon père a mal au dos.","xe":"My father's back hurts.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"do","t":"bod"},
+{"i":"le-ventre","fr":"le ventre","en":"the stomach, the belly","k":"m","ex":"Elle a mal au ventre.","xe":"She has a stomachache.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"vɑ̃tʁ","t":"bod"},
+{"i":"les-yeux","fr":"les yeux","en":"the eyes","k":"mp","ex":"Elle a les yeux verts.","xe":"She has green eyes.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"n":"One eye is un œil.","t":"bod"},
+{"i":"la-bouche","fr":"la bouche","en":"the mouth","k":"f","ex":"Ouvrez la bouche, s'il vous plaît.","xe":"Open your mouth, please.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"buʃ","t":"bod"},
+{"i":"le-nez","fr":"le nez","en":"the nose","k":"m","ex":"Le chien a le nez froid.","xe":"The dog has a cold nose.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ne","t":"bod"},
+{"i":"l-oreille","fr":"l'oreille","en":"the ear","k":"f","ex":"J'ai mal à l'oreille.","xe":"I have an earache.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"t":"bod"},
+{"i":"la-dent","fr":"la dent","en":"the tooth","k":"f","ex":"J'ai mal aux dents.","xe":"I have a toothache.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"dɑ̃","t":"bod"},
+{"i":"le-medecin","fr":"le médecin","en":"the doctor","k":"m","ex":"Je vais chez le médecin.","xe":"I'm going to the doctor.","u":"body","s":["FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-medicament","fr":"le médicament","en":"the medicine","k":"m","ex":"Je prends un médicament.","xe":"I'm taking medicine.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"medikamɑ̃"},
+{"i":"le-rendez-vous","fr":"le rendez-vous","en":"the appointment","k":"m","ex":"J'ai rendez-vous à trois heures.","xe":"I have an appointment at three o'clock.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"malade","fr":"malade","en":"sick","k":"a","ex":"Je suis malade aujourd'hui.","xe":"I'm sick today.","u":"body","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"malad"},
+{"i":"le-voyage","fr":"le voyage","en":"the trip, the journey","k":"m","ex":"Bon voyage !","xe":"Have a good trip!","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"vwajaʒ"},
+{"i":"les-vacances","fr":"les vacances","en":"the vacation","k":"fp","ex":"Je suis en vacances.","xe":"I'm on vacation.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"n":"Always plural in this sense."},
+{"i":"la-valise","fr":"la valise","en":"the suitcase","k":"f","ex":"Ma valise est lourde.","xe":"My suitcase is heavy.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"valiz"},
+{"i":"le-passeport","fr":"le passeport","en":"the passport","k":"m","ex":"Voici mon passeport.","xe":"Here is my passport.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"paspɔʁ"},
+{"i":"la-carte","fr":"la carte","en":"the card, the map, the menu","k":"f","ex":"La carte, s'il vous plaît.","xe":"The menu, please.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"kaʁt"},
+{"i":"la-plage","fr":"la plage","en":"the beach","k":"f","ex":"Nous allons à la plage.","xe":"We're going to the beach.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"plaʒ"},
+{"i":"la-mer","fr":"la mer","en":"the sea","k":"f","ex":"La mer est belle.","xe":"The sea is beautiful.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"la-montagne","fr":"la montagne","en":"the mountain","k":"f","ex":"J'aime la montagne.","xe":"I like the mountains.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"]},
+{"i":"le-monde","fr":"le monde","en":"the world","k":"m","ex":"Je veux voir le monde.","xe":"I want to see the world.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"mɔ̃d"},
+{"i":"l-entree","fr":"l'entrée","en":"the entrance","k":"f","ex":"L'entrée est à droite.","xe":"The entrance is on the right.","u":"travel","s":["Apertium","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"ɑ̃tʁe"},
+{"i":"la-sortie","fr":"la sortie","en":"the exit","k":"f","ex":"Où est la sortie ?","xe":"Where is the exit?","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","Lefff","Lexique"],"p":"sɔʁti"},
+{"i":"la-langue","fr":"la langue","en":"the language","k":"f","ex":"Le français est une belle langue.","xe":"French is a beautiful language.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"lɑ̃g"},
+{"i":"la-photo","fr":"la photo","en":"the photo","k":"f","ex":"Je prends une photo.","xe":"I'm taking a photo.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff","Lexique"],"p":"foto","n":"Feminine, even though it ends in -o."},
+{"i":"la-chance","fr":"la chance","en":"the luck","k":"f","ex":"Bonne chance !","xe":"Good luck!","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"g":["Apertium","FreeDict","Lefff"],"p":"ʃɑ̃s"},
+{"i":"visiter","fr":"visiter","en":"to visit (a place)","k":"v","ex":"Je visite Paris.","xe":"I'm visiting Paris.","u":"travel","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"vizite","n":"Only for places. For people, say rendre visite à or aller voir."},
+{"i":"voyager","fr":"voyager","en":"to travel","k":"v","ex":"J'aime voyager en train.","xe":"I like traveling by train.","u":"travel","s":["Apertium","FreeDict","Verbiste","WOLF","Wiktionary"],"p":"vwajaʒe"},
+{"i":"rencontrer","fr":"rencontrer","en":"to meet","k":"v","ex":"Je rencontre des gens intéressants.","xe":"I meet interesting people.","u":"travel","s":["FreeDict","Verbiste","WOLF","Wiktionary"],"p":"ʁɑ̃kɔ̃tʁe"},
+{"i":"ouvert","fr":"ouvert","en":"open","k":"a","ex":"Le musée est ouvert.","xe":"The museum is open.","u":"travel","s":["Apertium","WOLF"],"f":"ouverte"},
+{"i":"ferme","fr":"fermé","en":"closed","k":"a","ex":"La banque est fermée.","xe":"The bank is closed.","u":"travel","s":["WOLF","Wiktionary"],"f":"fermée"},
+{"i":"libre","fr":"libre","en":"free, available","k":"a","ex":"Cette place est libre ?","xe":"Is this seat free?","u":"travel","s":["Apertium","WOLF","Wiktionary"],"n":"For \"costs nothing\", say gratuit."},
+{"i":"gratuit","fr":"gratuit","en":"free (no cost)","k":"a","ex":"L'entrée est gratuite.","xe":"Admission is free.","u":"travel","s":["Apertium","WOLF","Wiktionary"],"f":"gratuite"},
+{"i":"different","fr":"différent","en":"different","k":"a","ex":"C'est très différent ici.","xe":"It's very different here.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"difeʁɑ̃","f":"différente"},
+{"i":"seul","fr":"seul","en":"alone","k":"a","ex":"Je voyage seul.","xe":"I travel alone.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"sœl","f":"seule"},
+{"i":"qui","fr":"qui","en":"who","k":"w","ex":"Qui est cette femme ?","xe":"Who is that woman?","u":"travel","s":["Apertium","FreeDict","WOLF"],"p":"ki"},
+{"i":"quel","fr":"quel","en":"which, what","k":"a","ex":"Quel train est-ce que tu prends ?","xe":"Which train are you taking?","u":"travel","s":["Apertium","FreeDict"],"p":"kɛl","f":"quelle"},
+{"i":"qu-est-ce-que","fr":"qu'est-ce que","en":"what (at the start of a question)","k":"p","ex":"Qu'est-ce que vous voulez ?","xe":"What do you want?","u":"travel","s":["Apertium","@fl3"]},
+{"i":"pour","fr":"pour","en":"for","k":"w","ex":"C'est pour toi.","xe":"It's for you.","u":"travel","s":["Apertium","FreeDict"],"p":"puʁ"},
+{"i":"voici","fr":"voici","en":"here is","k":"w","ex":"Voici ma sœur.","xe":"Here is my sister.","u":"travel","s":["FreeDict","@expat"],"p":"vwasi"},
+{"i":"plus","fr":"plus","en":"more","k":"w","ex":"Je voudrais plus de café.","xe":"I would like more coffee.","u":"travel","s":["Apertium","FreeDict","WOLF","Wiktionary"],"p":"ply"},
+{"i":"moins","fr":"moins","en":"less","k":"w","ex":"C'est moins cher ici.","xe":"It's less expensive here.","u":"travel","s":["Apertium","WOLF","Wiktionary"],"p":"mwɛ̃"},
+{"i":"tout","fr":"tout","en":"all, everything","k":"w","ex":"C'est tout, merci.","xe":"That's all, thank you.","u":"travel","s":["Apertium","FreeDict","WOLF"],"p":"tu"},
+{"i":"bien-sur","fr":"bien sûr","en":"of course","k":"p","ex":"Oui, bien sûr !","xe":"Yes, of course!","u":"travel","s":["Apertium","WOLF","Wiktionary"]}],"conj":{"être":["suis","es","est","sommes","êtes","sont"],"avoir":["ai","as","a","avons","avez","ont"],"aller":["vais","vas","va","allons","allez","vont"],"venir":["viens","viens","vient","venons","venez","viennent"],"faire":["fais","fais","fait","faisons","faites","font"],"prendre":["prends","prends","prend","prenons","prenez","prennent"],"vouloir":["veux","veux","veut","voulons","voulez","veulent"],"pouvoir":["puis","peux","peut","pouvons","pouvez","peuvent"],"devoir":["dois","dois","doit","devons","devez","doivent"],"parler":["parle","parles","parle","parlons","parlez","parlent"],"aimer":["aime","aimes","aime","aimons","aimez","aiment"],"habiter":["habite","habites","habite","habitons","habitez","habitent"],"manger":["mange","manges","mange","mangeons","mangez","mangent"],"acheter":["achète","achètes","achète","achetons","achetez","achètent"],"préférer":["préfère","préfères","préfère","préférons","préférez","préfèrent"],"finir":["finis","finis","finit","finissons","finissez","finissent"],"attendre":["attends","attends","attend","attendons","attendez","attendent"],"partir":["pars","pars","part","partons","partez","partent"],"sortir":["sors","sors","sort","sortons","sortez","sortent"],"dormir":["dors","dors","dort","dormons","dormez","dorment"],"boire":["bois","bois","boit","buvons","buvez","boivent"],"dire":["dis","dis","dit","disons","dites","disent"],"voir":["vois","vois","voit","voyons","voyez","voient"],"lire":["lis","lis","lit","lisons","lisez","lisent"],"écrire":["écris","écris","écrit","écrivons","écrivez","écrivent"],"savoir":["sais","sais","sait","savons","savez","savent"],"comprendre":["comprends","comprends","comprend","comprenons","comprenez","comprennent"],"apprendre":["apprends","apprends","apprend","apprenons","apprenez","apprennent"],"ouvrir":["ouvre","ouvres","ouvre","ouvrons","ouvrez","ouvrent"],"regarder":["regarde","regardes","regarde","regardons","regardez","regardent"],"écouter":["écoute","écoutes","écoute","écoutons","écoutez","écoutent"],"travailler":["travaille","travailles","travaille","travaillons","travaillez","travaillent"]},"web":{"berl":["Berlitz phrases","https://www.berlitz.com/blog/basic-french-phrases-words-expressions"],"busuu":["Busuu phrases","https://www.busuu.com/en/french/phrases"],"clem":["Learn French with Clémence","https://www.learnfrenchwithclemence.com/blog/a-day-in-my-life-in-french-50-phrases-i-actually-use"],"duo":["Duolingo travel phrases","https://blog.duolingo.com/french-phrases-for-travel"],"expat":["Expatica phrases","https://expatica.com/fr/education/language-learning/french-phrases-587798"],"fl":["FrenchLearner, daily routine","https://www.frenchlearner.com/vocabulary/daily-routine/"],"fl3":["Fluent in 3 Months","https://www.fluentin3months.com/?p=7675"],"flch":["FluentU, chores","https://www.fluentu.com/blog/french/chores-in-french/"],"flcon":["FluentU, contractions","https://www.fluentu.com/blog/french/french-contractions/"],"flcz":["FrenchLearner, chez","https://frenchlearner.com/french-word-of-the-day/visiter-vs-rendre-visite"],"fld":["FrenchLearner, demain","https://www.frenchlearner.com/?p=26466"],"flu":["FluentU conversation","https://www.fluentu.com/blog/french/learn-conversational-french/"],"fludir":["FluentU, directions","https://www.fluentu.com/blog/french/french-train-vocabulary/"],"glos":["Glossika, transport","https://ai.glossika.com/blog/learning-french-vocabulary-about-transiting-in-france"],"itdem":["italki, demonstratives","https://www.italki.com/en/blog/french-demonstrative-adjectives"],"law":["Lawless French, avoir","https://www.lawlessfrench.com/expressions/avoir-expressions/"],"lingo":["Lingoda phrases","https://www.lingoda.com/blog/en/20-french-phrases-for-beginners"],"lopie":["Lingopie phrases","https://lingopie.com/blog/basic-french-travel-phrases-for-beginners/"],"lopie2":["Lingopie, travel guide","https://lingopie.com/blog/mastering-french-for-your-next-travel-a-beginners-guide/"],"lpost":["Lawless French Progress","https://progress.lawlessfrench.com/my-languages/french/view/18"],"omni":["Omniglot phrases","https://omniglot.com/language/phrases/french.php"],"ros":["Rosetta Stone, routine","https://www.rosettastone.com/flashcards/evening-routine?lang=fr-FR"],"story":["StoryLearning, prepositions","https://storylearning.com/learn/french/french-tips/french-prepositions"],"trans":["Transparent Language, avoir","https://blogs.transparent.com/french/?p=102"],"utav":["UT Austin, avoir","https://laits.utexas.edu/tex/gr/virr3.html"],"wlaw":["Lawless French, weather","https://www.lawlessfrench.com/vocabulary/weather/"],"wom":["Omniglot, weather","https://omniglot.com/language/weather/french.htm"]}};
+// Grammar lessons. c = pick one, t = type it. s = where the rule was checked.
+const SRC={
+lefff:["Lefff lexicon (INRIA)","https://www.npmjs.com/package/french-verbs-lefff"],
+verb:["Verbiste conjugation tables","https://github.com/bretttolbert/verbecc"],
+lex:["Lexique 3.83","https://github.com/chrplr/openlexicon"],
+utpro:["Tex's French Grammar, pronouns","https://laits.utexas.edu/tex/gr/pro2.html"],
+utavoir:["Tex's French Grammar, avoir","https://laits.utexas.edu/tex/gr/virr3.html"],
+utposs:["Tex's French Grammar, possessives","https://laits.utexas.edu/tex/gr/det6.html"],
+utdef:["Tex's French Grammar, definite articles","https://laits.utexas.edu/tex/gr/det2.html"],
+utpart:["Tex's French Grammar, partitives","https://laits.utexas.edu/tex/gr/det5.html"],
+utadj:["Tex's French Grammar, adjectives","https://laits.utexas.edu/tex/gr/adj3.html"],
+utce:["Tex's French Grammar, c'est and il est","https://www.laits.utexas.edu/tex/pr/pro3.html"],
+utfp:["Tex's French Grammar, futur proche","https://laits.utexas.edu/tex/pr/taf1.html"],
+utref:["UT Austin, pronominal verbs","https://laits.utexas.edu/jnl/present/pronominal_learn.html"],
+utdate:["Français interactif, la date","https://utexas.pressbooks.pub/francais-interactif/chapter/la-date"],
+mosa:["MosaLingua, pronouns","https://www.mosalingua.com/en/french-pronouns/"],
+ft:["French Today, on","https://www.frenchtoday.com/?p=32602"],
+lcon:["Lawless French, contractions","https://www.lawlessfrench.com/grammar/contractions/"],
+dum:["French For Dummies, articles","https://www.dummies.com/article/academics-the-arts/language-language-arts/learning-languages/french/intermediate-french-for-dummies-cheat-sheet-208489/"],
+lneg:["Lawless French, negative de","https://www.lawlessfrench.com/grammar/negative-de/"],
+oqlf:["Office québécois de la langue française","https://vitrinelinguistique.oqlf.gouv.qc.ca/23514/la-grammaire/les-determinants/determinants-indefinis/de-dans-une-phrase-negative"],
+itneg:["italki, negation","https://www.italki.com/en/blog/french-negation-rules"],
+duoq:["Duolingo blog, questions","https://blog.duolingo.com/questions-in-french/"],
+kuq:["University of Kansas, l'interrogation","https://opentext.ku.edu/communiquons/chapter/linterrogation/"],
+wiki:["Wikipedia, French articles","https://en.wikipedia.org/wiki/French_articles_and_determiners"],
+pbnum:["Introduction to French, numbers","https://pressbooks.pub/introductiontofrench1/chapter/8-numbers/"],
+lnum:["Lawless French Progress, 70 to 999","https://progress.lawlessfrench.com/my-languages/French/view/4512"],
+ou:["The Open University, telling time","https://www.open.edu/openlearn/languages/french/beginners-french-a-trip-avignon/content-section-2.8.4"],
+ltime:["Lawless French Progress, telling time","https://progress.lawlessfrench.com/my-languages/French/view/308"],
+pbdate:["Introduction to French, dates","https://pressbooks.pub/introductiontofrench1/chapter/9-dates/"],
+pbpart:["Introduction to French, partitives","https://pressbooks.pub/introductiontofrench1/chapter/10-partitive-articles/"],
+umnadj:["University of Minnesota, adjectives","https://languagecenter.cla.umn.edu/lc/FrenchSite1022/ADJPLAbefore.html"],
+bonp:["BonPatron grammar guide","https://bonpatron.com/guide/4/"],
+itdem:["italki, demonstratives","https://www.italki.com/en/blog/french-demonstrative-adjectives"],
+umngeo:["University of Minnesota, places","https://languagecenter.cla.umn.edu/lc/FrenchSite1022/PREPgeographical.html"],
+lgeo:["Lawless French, countries","https://www.lawlessfrench.com/grammar/geographical-prepositions-continents-countries/"],
+pbfp:["Introduction to French, near future","https://pressbooks.pub/introductiontofrench1/chapter/near-future-tense"],
+kwref:["Kwiziq, reflexives in the near future","https://french.kwiziq.com/my-languages/French/view/3122"],
+lce:["Lawless French, c'est and il est","https://www.lawlessfrench.com/grammar/cest-vs-il-est/"],
+cxce:["Connexion France, il est or c'est","https://www.connexionfrance.com/magazine/il-est-or-cest-how-to-remember-when-to-use-the-right-expression-in-french/710626"],
+pdx:["Portland State University, Sons et lettres","https://content.library.pdx.edu/files/PDXScholar/sons-et-lettres/30/"],
+pbpro:["Introduction to French, pronunciation","https://pressbooks.pub/introductiontofrench1/?p=1416"],
+duop:["Duolingo blog, pronunciation","https://blog.duolingo.com/how-to-pronounce-french"],
+cxm:["Connexion France, mistakes","https://www.connexionfrance.com/magazine/mistakes-that-english-speakers-make-in-french-that-make-natives-laugh/664953"],
+fj:["French Journey, common mistakes","https://www.frenchjourney.com.au/common-french-mistakes-english-speakers-make"],
+lvis:["Lawless French, to visit","https://www.lawlessfrench.com/vocabulary/visit/"],
+libliaison:["LibreTexts, Ça se prononce comment ?","https://human.libretexts.org/Courses/Mount_Saint_Mary's_University_LA/French_OER_1_(Carrasco_Zahedi_and_Parrish)/01%3A_Unite_1_-_Bonjour/1.06%3A_Structure_-_Ca_se_prononce_comment"],
+glos:["Glossika, transport","https://ai.glossika.com/blog/learning-french-vocabulary-about-transiting-in-france"],
+flu:["FluentU, directions","https://www.fluentu.com/blog/french/directions-in-french/"]
+};
+const LESSONS=[
+{id:"pron",t:"Je, tu, il, elle: who is doing it",
+r:["Every French verb needs its subject. You can't drop it.","Use vous with strangers, staff and people older than you. Use tu with friends, family and kids.","In everyday speech, on replaces nous. It means \"we\" but takes the il form of the verb: on va."],
+tb:[["je","I"],["tu","you (one friend)"],["il / elle","he, it / she, it"],["on","we (everyday)"],["nous","we"],["vous","you (formal, or several people)"],["ils / elles","they (men or mixed / all women)"]],
+x:[["Vous parlez anglais ?","Do you speak English? (to a stranger)"],["On va au cinéma.","We're going to the movies."]],
+n:"Je becomes j' before a vowel sound: j'aime, j'habite.",
+q:[["c","You ask a stranger: ___ parlez anglais ?",["Vous","Tu","On"]],["c","Everyday \"we\": ___ va au cinéma.",["On","Nous","Ils"]],["c","I like coffee.",["J'aime le café.","Je aime le café.","Aime le café."]],["c","Marie et Anne : ___ parlent français.",["elles","ils","nous"]],["c","Paul et Marie : ___ parlent français.",["ils","elles","vous"]],["c","To your little brother: ___ es fatigué ?",["Tu","Vous","Il"]]],
+s:["utpro","mosa","ft"]},
+{id:"etre",t:"Être and avoir: to be and to have",
+r:["These two verbs do most of the work in beginner French. Learn them cold.","French uses avoir for things English says with \"to be\": age, hunger, thirst, feeling hot or cold, fear."],
+cj:["être","avoir"],
+x:[["J'ai vingt ans.","I am twenty years old."],["J'ai faim et j'ai froid.","I'm hungry and I'm cold."]],
+n:"Never say je suis chaud for \"I'm hot\". It has a sexual meaning. Say j'ai chaud.",
+q:[["t","Je ___ américain. (être)","suis"],["t","Nous ___ à la maison. (être)","sommes"],["t","Elles ___ deux chats. (avoir)","ont"],["c","I'm hungry.",["J'ai faim.","Je suis faim.","J'ai la faim."]],["c","I'm twenty.",["J'ai vingt ans.","Je suis vingt ans.","Je suis vingt."]],["t","Vous ___ un stylo ? (avoir)","avez"],["c","They are here.",["Ils sont ici.","Ils ont ici.","Ils est ici."]]],
+s:["lefff","verb","utavoir"]},
+{id:"sons",t:"Sounds: what you say and what you skip",
+r:["Most final consonants are silent: petit, vous, trois.","The usual exceptions are the consonants in CaReFuL: c, r, f, l. You hear them in avec, bonjour, neuf, il.","The verb ending -ent is silent. Parle, parles and parlent sound the same.","A silent final consonant can wake up before a vowel. In les amis, the s sounds like z. That link is called liaison."],
+tb:[["u","tu, rue, sur: say \"ee\" with rounded lips"],["ou","vous, rouge, jour: like \"oo\""],["les‿amis","linked with a z sound"],["et / un café","never link after et"]],
+x:[["Les amis de Paul sont ici.","Paul's friends are here."],["Ils parlent français.","They speak French."]],
+n:"The r in -er verbs is silent too, so CaReFuL is a guide and not a law: parler, manger, aller.",
+q:[["c","Which final consonant do you pronounce?",["avec","petit","trois"]],["c","In les amis, the s sounds like:",["z","s","nothing"]],["c","In ils mangent, the -ent is:",["silent","pronounced","nasal"]],["c","Which word has the same vowel as vous?",["rouge","rue","sur"]],["c","In et un café, you link the t:",["never","always","in formal speech"]],["c","The final r in parler is:",["silent","pronounced","a z sound"]]],
+s:["pdx","pbpro","duop","libliaison"]},
+{id:"genre",t:"Gender and articles: le, la, un, une",
+r:["Every noun is masculine or feminine. Learn the article with the noun, always.","Endings help you guess. In two French lexicons, nouns in -tion, -sion, -ence, -ance, -ette and -ie are feminine at least 96% of the time.","Nouns in -age, -ment, -isme, -eau, -oir and -ier are masculine at least 97% of the time."],
+tb:[["the","le (m), la (f), l' (vowel), les (plural)"],["a, some","un (m), une (f), des (plural)"]],
+x:[["la maison, une maison","the house, a house"],["l'école, les écoles","the school, the schools"]],
+n:"Common exceptions: l'eau and la photo are feminine. Le musée and l'été are masculine.",
+q:[["c","___ maison (the)",["la","le","l'"]],["c","___ école (the)",["l'","la","le"]],["c","___ chien (a)",["un","une","des"]],["c","___ voiture (a)",["une","un","des"]],["c","___ enfants (the)",["les","l'","le"]],["c","Guess from the ending: ___ nation",["la","le"]],["c","Guess from the ending: ___ voyage",["le","la"]],["c","___ musée (the)",["le","la","l'"]]],
+s:["lefff","lex","wiki","dum"]},
+{id:"er",t:"-er verbs: the big family",
+r:["Most French verbs end in -er. Drop the -er and add -e, -es, -e, -ons, -ez, -ent.","French has one present tense. Je parle means I speak, I'm speaking and I do speak."],
+cj:["parler"],
+x:[["Je regarde un film.","I'm watching a movie."],["Nous mangeons à midi.","We eat at noon."]],
+n:"Don't build \"I am eating\" with être. It's je mange, never je suis manger.",
+q:[["t","Nous ___ français. (parler)","parlons"],["t","Tu ___ à Paris ? (habiter)","habites"],["t","Ils ___ un film. (regarder)","regardent"],["t","Vous ___ demain ? (travailler)","travaillez"],["c","I'm eating an apple.",["Je mange une pomme.","Je suis manger une pomme.","Je suis mange une pomme."]],["t","J'___ la musique. (aimer)","aime"]],
+s:["lefff","verb","mosa"]},
+{id:"neg",t:"Saying no: ne ... pas",
+r:["Wrap the verb: ne + verb + pas. Ne becomes n' before a vowel sound.","After pas, un, une, des, du and de la all become de (or d').","Le, la and les don't change. And after être, nothing changes."],
+tb:[["J'ai un chat.","Je n'ai pas de chat."],["J'aime le thé.","Je n'aime pas le thé."],["C'est un chat.","Ce n'est pas un chat."]],
+x:[["Je ne comprends pas.","I don't understand."],["Je n'ai pas d'argent.","I don't have any money."]],
+n:"In casual speech people often drop ne: je sais pas. Understand it, but keep writing ne.",
+q:[["c","I don't understand.",["Je ne comprends pas.","Je ne pas comprends.","Je comprends ne pas."]],["c","Je n'ai pas ___ chien.",["de","un","du"]],["c","Je n'aime pas ___ café.",["le","de","du"]],["c","Ce n'est pas ___ problème.",["un","de","d'"]],["c","Je n'ai pas ___ argent.",["d'","de","l'"]],["c","Elle ___ mange pas de viande.",["ne","n'","pas"]]],
+s:["lneg","oqlf","itneg"]},
+{id:"quest",t:"Asking questions",
+r:["Casual: raise your voice at the end. Tu parles français ?","Neutral and always safe: put est-ce que in front. Est-ce que tu parles français ?","Formal: flip the verb and subject. Parlez-vous français ?","For \"what\", use qu'est-ce que."],
+tb:[["où","where"],["quand","when"],["qui","who"],["comment","how"],["pourquoi","why"],["combien","how much, how many"]],
+x:[["Qu'est-ce que tu fais ?","What are you doing?"],["Où est la gare ?","Where is the train station?"]],
+n:"There is no word for \"do\" in \"do you speak\". Est-ce que does that job.",
+q:[["c","___ tu fais ? (What are you doing?)",["Qu'est-ce que","Est-ce que","Où"]],["c","___ tu aimes le thé ? (Do you like tea?)",["Est-ce que","Qu'est-ce que","Qui"]],["c","___ est la gare ?",["Où","Quand","Qui"]],["c","___ est-ce que tu arrives ? À midi.",["Quand","Pourquoi","Combien"]],["c","Which one is the most formal?",["Parlez-vous anglais ?","Vous parlez anglais ?","Est-ce que vous parlez anglais ?"]],["c","___ est cette femme ?",["Qui","Où","Combien"]]],
+s:["duoq","kuq"]},
+{id:"contr",t:"Au, aux, du, des: when words merge",
+r:["À means to or at. De means of or from. Both merge with le and les.","They never merge with la or l'."],
+tb:[["à + le","au"],["à + les","aux"],["de + le","du"],["de + les","des"],["à + la, à + l'","à la, à l'"],["de + la, de + l'","de la, de l'"]],
+x:[["Je vais au cinéma.","I'm going to the movies."],["J'habite près de la gare.","I live near the train station."]],
+n:"This isn't optional. À le and de le don't exist in front of a noun.",
+q:[["c","Je vais ___ cinéma.",["au","à le","à la"]],["c","Elle va ___ école.",["à l'","au","à la"]],["c","J'habite près ___ gare.",["de la","du","de l'"]],["c","C'est loin ___ parc.",["du","de le","de la"]],["c","J'ai mal ___ tête.",["à la","au","à l'"]],["c","J'ai mal ___ dents.",["aux","à les","des"]]],
+s:["lcon","dum"]},
+{id:"num",t:"Numbers from 70 to 99",
+r:["After 69, French does math. 70 is sixty-ten. 80 is four twenties. 90 is four-twenty-ten.","So 75 is sixty-fifteen and 99 is four-twenty-nineteen."],
+tb:[["70","soixante-dix"],["71","soixante et onze"],["75","soixante-quinze"],["80","quatre-vingts"],["81","quatre-vingt-un"],["90","quatre-vingt-dix"],["99","quatre-vingt-dix-neuf"]],
+x:[["Ça coûte quatre-vingt-dix euros.","It costs ninety euros."],["Ma grand-mère a soixante-quinze ans.","My grandmother is seventy-five."]],
+n:"71 has et, but 81 and 91 don't. And quatre-vingts loses its s as soon as another number follows.",
+q:[["c","71",["soixante et onze","soixante-dix-un","soixante-onze"]],["c","92",["quatre-vingt-douze","quatre-vingt-dix-deux","quatre-vingts-douze"]],["c","quatre-vingt-dix-neuf",["99","89","79"]],["c","soixante-quinze",["75","65","95"]],["c","81",["quatre-vingt-un","quatre-vingt et un","quatre-vingts-un"]],["c","soixante-dix-huit",["78","68","98"]]],
+s:["pbnum","lnum"]},
+{id:"temps",t:"Time and dates",
+r:["Time always starts with il est, and you need the word heures.","Dates use normal numbers with le: le deux mars. Only the first is different: le premier mars.","Days and months take no capital letter. Le lundi means every Monday."],
+tb:[["3:00","trois heures"],["3:15","trois heures et quart"],["3:30","trois heures et demie"],["3:45","quatre heures moins le quart"],["12:00","midi, minuit"]],
+x:[["Il est huit heures et demie.","It's half past eight."],["Mon anniversaire est le premier mai.","My birthday is May first."]],
+n:"Midi and minuit stand alone: il est midi, with no heures.",
+q:[["c","3:15",["Il est trois heures et quart.","Il est trois et quart.","C'est trois heures quart."]],["c","4:45",["Il est cinq heures moins le quart.","Il est quatre heures moins le quart.","Il est cinq heures et quart."]],["c","7:30",["Il est sept heures et demie.","Il est sept heures demie.","Il est huit heures et demie."]],["c","It's noon.",["Il est midi.","Il est midi heures.","Il est le midi heure."]],["c","May first",["le premier mai","le un mai","mai premier"]],["c","I work on Mondays (every Monday).",["Je travaille le lundi.","Je travaille sur lundi.","Je travaille le Lundi."]]],
+s:["ou","ltime","pbdate","utdate"]},
+{id:"part",t:"Some: du, de la, de l', des",
+r:["For an amount of something, use du (m), de la (f), de l' (vowel) or des (plural). English often says nothing at all.","For likes and dislikes, use le, la, les, because you mean the whole category."],
+tb:[["Je bois du café.","I drink coffee. (some)"],["J'aime le café.","I like coffee. (in general)"],["Je ne bois pas de café.","I don't drink coffee."]],
+x:[["Elle mange de la soupe.","She is eating soup."],["Je voudrais de l'eau.","I would like some water."]],
+n:"Don't leave the article out. J'aime fromage is wrong. It's j'aime le fromage.",
+q:[["c","Je bois ___ café. (some)",["du","le","de"]],["c","J'aime ___ café.",["le","du","de"]],["c","Elle mange ___ soupe.",["de la","du","la"]],["c","Je voudrais ___ eau.",["de l'","du","de la"]],["c","Nous achetons ___ pommes.",["des","de la","du"]],["c","Je ne bois pas ___ lait.",["de","du","le"]]],
+s:["pbpart","utdef","utpart"]},
+{id:"irr1",t:"Aller, venir, faire, prendre",
+r:["Four irregular verbs you'll use every day. There's no shortcut here, just practice.","Comprendre and apprendre work exactly like prendre."],
+cj:["aller","venir","faire","prendre"],
+x:[["Je vais au marché.","I'm going to the market."],["Vous prenez le train ?","Are you taking the train?"]],
+n:"Vous faites breaks the -ez pattern. So does vous êtes.",
+q:[["t","Nous ___ au marché. (aller)","allons"],["t","Ils ___ à Paris. (aller)","vont"],["t","Qu'est-ce que vous ___ ? (faire)","faites"],["t","Elles ___ le train. (prendre)","prennent"],["t","Tu ___ avec nous ? (venir)","viens"],["t","Je ___ au cinéma. (aller)","vais"],["t","Je ne ___ pas. (comprendre)","comprends"]],
+s:["lefff","verb"]},
+{id:"irr2",t:"Want, can, must: vouloir, pouvoir, devoir",
+r:["These take a second verb right after them, and that verb stays in its dictionary form.","To order politely, say je voudrais (I would like) instead of je veux."],
+cj:["vouloir","pouvoir","devoir"],
+x:[["Je veux apprendre le français.","I want to learn French."],["Vous pouvez répéter ?","Can you repeat that?"]],
+n:"No extra word goes between the two verbs. Je veux manger, not je veux à manger.",
+q:[["t","Je ___ un café. (vouloir)","veux"],["t","Vous ___ répéter ? (pouvoir)","pouvez"],["t","Nous ___ partir. (devoir)","devons"],["t","Ils ___ venir ? (pouvoir)","peuvent"],["c","I want to eat.",["Je veux manger.","Je veux mange.","Je veux à manger."]],["t","Elle ___ travailler. (devoir)","doit"]],
+s:["lefff","verb"]},
+{id:"irre",t:"-ir and -re verbs",
+r:["Verbs like finir add -is, -is, -it, -issons, -issez, -issent.","Verbs like attendre add -s, -s, nothing, -ons, -ez, -ent.","A small group in -ir loses a consonant instead: partir, sortir, dormir."],
+cj:["finir","attendre","partir"],
+x:[["Je finis à cinq heures.","I finish at five o'clock."],["Elle attend le bus.","She is waiting for the bus."]],
+n:"Attendre already includes \"for\". J'attends le bus, with nothing in between.",
+q:[["t","Je ___ à cinq heures. (finir)","finis"],["t","Nous ___ le travail. (finir)","finissons"],["t","Elle ___ le bus. (attendre)","attend"],["t","Vous ___ un ami ? (attendre)","attendez"],["t","Le train ___ à midi. (partir)","part"],["t","Ils ___ ce soir. (sortir)","sortent"]],
+s:["lefff","verb","lex"]},
+{id:"adj",t:"Adjectives: matching and placing",
+r:["An adjective matches its noun. Usually add -e for feminine and -s for plural.","Most adjectives go after the noun: une voiture rouge.","A short list goes before it. Think BAGS: beauty, age, goodness, size."],
+tb:[["beau, belle","beautiful"],["nouveau, nouvelle","new"],["vieux, vieille","old"],["bon, bonne","good"],["blanc, blanche","white"]],
+x:[["une petite maison blanche","a small white house"],["un vieil ami","an old friend"]],
+n:"Beau, nouveau and vieux become bel, nouvel and vieil before a masculine noun that starts with a vowel sound.",
+q:[["c","une maison ___ (green)",["verte","vert","verts"]],["c","des chats ___ (black)",["noirs","noir","noires"]],["c","a red car",["une voiture rouge","une rouge voiture"]],["c","a small dog",["un petit chien","un chien petit"]],["c","a beautiful house",["une belle maison","une maison belle","une beau maison"]],["c","un ___ ami (old)",["vieil","vieux","vieille"]]],
+s:["utadj","umnadj"]},
+{id:"poss",t:"My, your, this: mon, ton, ce",
+r:["These words match the thing owned, not the owner. Sa mère can mean his mother or her mother.","Before a feminine noun that starts with a vowel sound, use mon, ton, son: mon amie.","This and that are the same word: ce, cet, cette, ces."],
+tb:[["my","mon, ma, mes"],["your (tu)","ton, ta, tes"],["his, her","son, sa, ses"],["our","notre, nos"],["your (vous)","votre, vos"],["their","leur, leurs"],["this, these","ce (m), cet (m, vowel), cette (f), ces"]],
+x:[["Ma sœur et mon amie sont ici.","My sister and my friend are here."],["Cet homme parle anglais.","This man speaks English."]],
+n:"Cet and cette sound the same. Only the spelling shows the gender.",
+q:[["c","___ sœur (my)",["ma","mon","mes"]],["c","___ amie (my)",["mon","ma","mes"]],["c","___ parents (your, to a friend)",["tes","ton","ta"]],["c","___ homme (this)",["cet","ce","cette"]],["c","___ ville (this)",["cette","cet","ce"]],["c","Paul et ___ mère (his)",["sa","son","ses"]]],
+s:["utposs","bonp","itdem"]},
+{id:"lieux",t:"In and to places: à, en, au, aux",
+r:["Cities take à: à Paris.","Feminine countries take en, and most countries ending in -e are feminine: en France.","Masculine countries take au: au Canada. Plural ones take aux: aux États-Unis.","For transport, use en when you sit inside (en bus, en train, en voiture) and à for à pied."],
+tb:[["city","à Paris"],["feminine","en France, en Italie"],["masculine","au Canada, au Japon"],["plural","aux États-Unis"]],
+x:[["J'habite aux États-Unis.","I live in the United States."],["Je vais au travail en bus.","I go to work by bus."]],
+n:"Le Mexique ends in -e but it's masculine: au Mexique.",
+q:[["c","J'habite ___ Paris.",["à","en","au"]],["c","Je vais ___ France.",["en","à","au"]],["c","Elle habite ___ Canada.",["au","en","à"]],["c","Nous sommes ___ États-Unis.",["aux","en","au"]],["c","Il va ___ Mexique.",["au","en","à"]],["c","Je vais à l'école ___ pied.",["à","en","au"]]],
+s:["umngeo","lgeo","glos","flu"]},
+{id:"futur",t:"Going to: the easy future",
+r:["Aller + a verb in its dictionary form means \"going to\". This is how people talk about plans.","For the negative, wrap aller only: je ne vais pas sortir."],
+cj:["aller"],
+x:[["Je vais travailler demain.","I'm going to work tomorrow."],["Nous n'allons pas manger ici.","We're not going to eat here."]],
+n:"Only aller changes. The second verb never does.",
+q:[["c","I'm going to eat.",["Je vais manger.","Je vais mange.","Je suis manger."]],["t","Nous ___ partir demain. (aller)","allons"],["c","I'm not going to go out.",["Je ne vais pas sortir.","Je vais ne sortir pas.","Je ne vais sortir pas."]],["t","Tu ___ travailler ce soir ? (aller)","vas"],["t","Ils ___ arriver à midi. (aller)","vont"],["c","She's going to sleep.",["Elle va dormir.","Elle va dort.","Elle vas dormir."]]],
+s:["utfp","pbfp"]},
+{id:"refl",t:"Me, te, se: verbs for your routine",
+r:["Some verbs carry an extra little word: se lever, se coucher, s'habiller. It changes with the subject.","In the negative, ne goes before the little word: je ne me lève pas."],
+tb:[["je","me lève"],["tu","te lèves"],["il, elle, on","se lève"],["nous","nous levons"],["vous","vous levez"],["ils, elles","se lèvent"]],
+x:[["Je me lève à sept heures.","I get up at seven o'clock."],["Elle s'habille.","She is getting dressed."]],
+n:"After aller, the little word sits right before the second verb: je vais me lever.",
+q:[["c","Je ___ lève à sept heures.",["me","se","te"]],["c","Tu ___ couches tard.",["te","se","me"]],["c","Nous ___ réveillons tôt.",["nous","se","vous"]],["c","I don't get up early.",["Je ne me lève pas tôt.","Je me ne lève pas tôt.","Je ne lève me pas tôt."]],["c","I'm going to get up early.",["Je vais me lever tôt.","Je me vais lever tôt.","Je vais se lever tôt."]],["c","Elle ___ douche le matin.",["se","me","te"]]],
+s:["utref","kwref","lefff"]},
+{id:"cest",t:"C'est or il est?",
+r:["Use c'est before un, une, le, la, mon, ma and a noun: c'est mon frère.","Use il est or elle est before an adjective about a specific person or thing: il est gentil.","With a job, drop the article after il est: il est médecin."],
+tb:[["C'est un médecin.","He's a doctor."],["Il est médecin.","He's a doctor."],["Il est gentil.","He is kind."]],
+x:[["C'est ma sœur. Elle est étudiante.","That's my sister. She is a student."],["C'est une belle ville.","It's a beautiful city."]],
+n:"Il est un médecin is the classic mistake. Pick one: c'est un médecin, or il est médecin.",
+q:[["c","___ un médecin.",["C'est","Il est"]],["c","He is a student.",["Il est étudiant.","Il est un étudiant.","C'est étudiant."]],["c","___ ma sœur.",["C'est","Elle est"]],["c","Paul ? ___ très gentil.",["Il est","C'est un"]],["c","___ une belle maison.",["C'est","Elle est"]],["c","___ trois heures.",["Il est","C'est"]]],
+s:["lce","cxce","utce"]},
+{id:"pieges",t:"Traps for English speakers",
+r:["Some words look English and aren't. Some English phrases don't survive translation.","These are the ones that cause real confusion."],
+tb:[["la bibliothèque","library"],["la librairie","bookstore"],["en fait","actually"],["actuellement","currently"],["sensible","sensitive"],["j'ai hâte","I'm excited, I can't wait"]],
+x:[["J'étudie à la bibliothèque.","I study at the library."],["Je rends visite à ma sœur.","I'm visiting my sister."]],
+n:"Je suis excité usually sounds sexual. Some sources say the English meaning is slowly spreading, but j'ai hâte is the safe choice.",
+q:[["c","I'm hot. (the weather)",["J'ai chaud.","Je suis chaud."]],["c","library",["la bibliothèque","la librairie"]],["c","I'm excited.",["J'ai hâte.","Je suis excité."]],["c","actually",["en fait","actuellement"]],["c","I'm visiting my sister.",["Je rends visite à ma sœur.","Je visite ma sœur."]],["c","sensible means:",["sensitive","sensible"]],["c","I'm visiting Paris.",["Je visite Paris.","Je rends visite à Paris."]]],
+s:["cxm","fj","lvis"]}
+];
+const TALKS=[
+{id:"meet",t:"Meeting someone",who:"Camille",l:[["o","Bonjour ! Je m'appelle Camille. Et vous ?","Hello! My name is Camille. And you?"],["y","Enchanté, je m'appelle Alex.","Nice to meet you, my name is Alex."],["o","Vous êtes français ?","Are you French?"],["y","Non, je suis américain.","No, I'm American."],["o","Vous parlez bien français !","You speak French well!"],["y","Merci, je parle un peu.","Thank you, I speak a little."],["o","Bonne journée !","Have a good day!"],["y","Merci, au revoir !","Thank you, goodbye!"]]},
+{id:"cafe",t:"Ordering at the café",who:"Waiter",l:[["o","Bonjour, qu'est-ce que vous prenez ?","Hello, what will you have?"],["y","Je voudrais un café, s'il vous plaît.","I would like a coffee, please."],["o","Avec du lait ?","With milk?"],["y","Non merci, sans lait.","No thank you, without milk."],["o","Vous voulez un dessert ?","Do you want a dessert?"],["y","Oui, je prends un gâteau.","Yes, I'll have a cake."],["o","Très bien.","Very good."],["y","L'addition, s'il vous plaît.","The check, please."],["o","Huit euros, s'il vous plaît.","Eight euros, please."]]},
+{id:"bread",t:"At the bakery",who:"Baker",l:[["o","Bonjour !","Hello!"],["y","Bonjour, je voudrais une baguette.","Hello, I would like a baguette."],["o","Voici. C'est tout ?","Here you are. Is that all?"],["y","Non, je voudrais aussi deux croissants.","No, I would also like two croissants."],["o","Trois euros, s'il vous plaît.","Three euros, please."],["y","Je peux payer par carte ?","Can I pay by card?"],["o","Oui, bien sûr.","Yes, of course."],["y","Merci, bonne journée !","Thank you, have a good day!"]]},
+{id:"way",t:"Asking the way",who:"Passerby",l:[["y","Pardon, où est la gare ?","Excuse me, where is the train station?"],["o","La gare ? Ce n'est pas loin.","The station? It isn't far."],["y","Je peux aller à pied ?","Can I go on foot?"],["o","Oui. Allez tout droit et tournez à gauche.","Yes. Go straight ahead and turn left."],["y","C'est à côté du musée ?","Is it next to the museum?"],["o","Non, c'est près de la poste.","No, it's near the post office."],["y","Merci beaucoup !","Thank you very much!"],["o","De rien, au revoir !","You're welcome, goodbye!"]]},
+{id:"shop",t:"Trying on a jacket",who:"Salesperson",l:[["o","Bonjour, je peux vous aider ?","Hello, can I help you?"],["y","Oui, je cherche une veste noire.","Yes, I'm looking for a black jacket."],["o","Quelle est votre taille ?","What is your size?"],["y","Je ne sais pas.","I don't know."],["o","Vous pouvez essayer cette veste.","You can try on this jacket."],["y","Elle est trop petite.","It's too small."],["o","Voici une grande veste.","Here is a big jacket."],["y","Très bien, ça coûte combien ?","Great, how much does it cost?"],["o","Cinquante euros.","Fifty euros."]]},
+{id:"plan",t:"Making plans with a friend",who:"Friend",l:[["o","Salut ! Ça va ?","Hi! How are you?"],["y","Oui, ça va bien, et toi ?","Yes, I'm good, and you?"],["o","Très bien. Qu'est-ce que tu fais ce soir ?","Very good. What are you doing tonight?"],["y","Je ne travaille pas. Pourquoi ?","I'm not working. Why?"],["o","On va au cinéma ?","Shall we go to the movies?"],["y","D'accord, à quelle heure ?","Okay, at what time?"],["o","Le film commence à huit heures.","The movie starts at eight o'clock."],["y","Très bien, à ce soir !","Great, see you tonight!"]]},
+{id:"doc",t:"At the doctor's",who:"Doctor",l:[["o","Bonjour, vous êtes malade ?","Hello, are you sick?"],["y","Oui, j'ai mal à la tête.","Yes, I have a headache."],["o","Vous avez froid ?","Are you cold?"],["y","Oui, j'ai très froid.","Yes, I'm very cold."],["o","Vous dormez bien ?","Are you sleeping well?"],["y","Non, je ne dors pas bien.","No, I'm not sleeping well."],["o","Prenez ce médicament le soir.","Take this medicine in the evening."],["y","D'accord, merci beaucoup.","Okay, thank you very much."]]}
+];
+
+// FSRS-6 spaced repetition with the published default weights.
+const FS=(()=>{
+const W=[0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542];
+const DEC=W[20],F=Math.pow(0.9,-1/DEC)-1,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const recall=(t,S)=>Math.pow(1+F*Math.max(0,t)/S,-DEC);
+const interval=(S,r=0.9)=>clamp(Math.round(S/F*(Math.pow(r,-1/DEC)-1)),1,36500);
+const d0=G=>W[4]-Math.exp(W[5]*(G-1))+1;
+const nextD=(D,G)=>{const x=D-W[6]*(G-3)*(10-D)/9;return clamp(W[7]*d0(4)+(1-W[7])*x,1,10)};
+const good=(D,S,r,G)=>S*(1+Math.exp(W[8])*(11-D)*Math.pow(S,-W[9])*(Math.exp(W[10]*(1-r))-1)*(G===2?W[15]:1)*(G===4?W[16]:1));
+const lapse=(D,S,r)=>Math.min(W[11]*Math.pow(D,-W[12])*(Math.pow(S+1,W[13])-1)*Math.exp(W[14]*(1-r)),S/Math.exp(W[17]*W[18]));
+const sameDay=(S,G)=>{let m=Math.exp(W[17]*(G-3+W[18]))*Math.pow(S,-W[19]);if(G>=2)m=Math.max(m,1);return S*m};
+const floor=s=>Math.max(s,0.001);
+// memory update: days since last review, grade 1 to 4
+const memory=(s,d,days,G)=>{
+  if(!s)return{s:W[G-1],d:clamp(d0(G),1,10)};
+  const ns=days<1?sameDay(s,G):G===1?lapse(d,s,recall(days,s)):good(d,s,recall(days,s),G);
+  return{s:floor(ns),d:nextD(d,G)}};
+// state: 0 new, 1 learning, 2 review, 3 relearning. Learning steps 1 and 10 minutes, relearning 10.
+const STEPS={1:[1,10],3:[10]};
+// returns {st,step,s,d,min} for a wait in minutes, or {..,days} for a wait in days
+const answer=(c,G,days,opt={})=>{
+  const m=memory(c.s,c.d,days,G),r=opt.ret||0.9,out={s:m.s,d:m.d,step:0};
+  const grad=()=>({...out,st:2,days:interval(m.s,r)});
+  if(opt.noSteps)return grad();
+  const st=c.st===0?1:c.st;
+  if(st===2)return G===1?{...out,st:3,min:STEPS[3][0]}:grad();
+  const L=STEPS[st],i=c.step||0;
+  if(G===1)return{...out,st,min:L[0]};
+  if(G===2)return{...out,st,step:i,min:L.length===1?L[0]*1.5:i===0?(L[0]+L[1])/2:L[i]};
+  if(G===4||i+1>=L.length)return grad();
+  return{...out,st,step:i+1,min:L[i+1]}};
+const fuzz=(n,rnd=Math.random)=>{if(n<3)return n;let d=1;for(const[a,b,k]of[[2.5,7,.15],[7,20,.1],[20,Infinity,.05]])d+=k*Math.max(Math.min(n,b)-a,0);
+  const lo=Math.max(2,Math.round(n-d)),hi=Math.round(n+d);return Math.min(36500,Math.floor(lo+rnd()*(hi-lo+1)))};
+return{W,recall,interval,memory,answer,fuzz}})();
+{
+const $=s=>document.querySelector(s),M=$('#m'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=s=>esc(s).replace(/ ([?!:;])/g,'\u00a0$1');
+const IC={spk:'<path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',x:'<path d="M5 5l14 14M19 5L5 19"/>',undo:'<path d="M9 7H4V2M4 7a9 9 0 1 1-1 8"/>',day:'<path d="M4 5h16v15H4zM4 10h16M8 2v5M16 2v5M9 15l2 2 4-4"/>',words:'<path d="M3 5h13v15H3zM16 8h5v12h-5M7 10h5M7 14h5"/>',gram:'<path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/>',talk:'<path d="M3 4h13v9H8l-5 4zM19 9h2v12l-4-4h-7v-2"/>',prog:'<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>',ck:'<path d="M4 12l5 6L20 5"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const WD=new Map(DATA.words.map(w=>[w.i,w])),LS=new Map(LESSONS.map(l=>[l.id,l]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MIN=60000,ROLL=4; // a study day ends at 4 am
+const dayNum=t=>{const d=new Date(t-ROLL*3600000);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const dayStart=n=>{const u=new Date(n*864e5);return new Date(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate(),ROLL).getTime()};
+const today=()=>dayNum(Date.now());
+
+/* ---------- saved progress ---------- */
+// c: cards, l: daily log, p: paused words, g: finished lessons and talks, o: options
+const blank=()=>({v:1,c:{},l:{},p:{},g:{},o:{m:0,n:5,auto:1,voice:'auto',rate:.85,focus:'meet',next:[]},z:0});
+let S=blank();
+const KEY='cahier-a1-v1';
+const CF=['st','s','d','due','last','reps','lap','step','ok','m'];
+const packC=c=>CF.map(k=>k==='s'||k==='d'?+(+c[k]).toFixed(4):c[k]||0).join(',');
+const unC=x=>{const a=String(x).split(',').map(Number),c={};CF.forEach((k,i)=>c[k]=Number.isFinite(a[i])?a[i]:0);return c};
+const srt=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]));
+const pack=s=>JSON.stringify({v:1,c:srt(Object.fromEntries(Object.entries(s.c).map(([k,c])=>[k,packC(c)]))),l:srt(Object.fromEntries(Object.entries(s.l).map(([k,x])=>[k,srt(x)]))),p:srt(s.p),g:srt(s.g),o:srt(s.o),z:s.z});
+const unpack=j=>{const x=typeof j==='string'?JSON.parse(j):j,s=blank();if(!x||x.v!==1||typeof x.c!=='object')throw Error('not a backup');
+  for(const k in x.c)s.c[k]=unC(x.c[k]);for(const k of['l','p','g'])if(x[k]&&typeof x[k]==='object')s[k]=JSON.parse(JSON.stringify(x[k]));Object.assign(s.o,x.o||{});if(!Array.isArray(s.o.next))s.o.next=[];s.o.next=[...s.o.next];s.o.n=Math.min(10,Math.max(0,Math.round(+s.o.n)||0));s.o.rate=+s.o.rate||.85;if(!DATA.units.some(u=>u.id===s.o.focus))s.o.focus='meet';s.z=+x.z||0;return s};
+// two devices merge card by card: the newer answer wins
+function merge(a,b){const r=blank();r.z=Math.max(a.z,b.z);
+  for(const s of[a,b])for(const k in s.c)if(s.c[k].m>=r.z&&(!r.c[k]||s.c[k].m>r.c[k].m))r.c[k]=s.c[k];
+  for(const s of[a,b])for(const k in s.l){if(dayStart(+k+1)<r.z)continue;const t=r.l[k]||(r.l[k]={});for(const f in s.l[k])t[f]=Math.max(t[f]||0,+s.l[k][f]||0)}
+  for(const s of[a,b]){for(const k in s.p)if(!r.p[k]||s.p[k][1]>r.p[k][1])r.p[k]=s.p[k];for(const k in s.g)if(s.g[k]>=r.z)r.g[k]=Math.max(r.g[k]||0,s.g[k])}
+  r.o=(b.o.m||0)>(a.o.m||0)?b.o:a.o;return r}
+let where='device',ref=null,remoteOK=false,lastRemote='',timer=0,busy=false;
+function local(){try{localStorage.setItem(KEY,pack(S));return true}catch(e){return false}}
+function save(now){const okL=local();if(!okL&&!ref)where='none';if(ref&&remoteOK){clearTimeout(timer);timer=setTimeout(push,now?0:4000)}}
+async function push(){if(!ref||!remoteOK||busy)return;const j=pack(S);if(j===lastRemote)return;busy=true;
+  try{await ref.set(JSON.parse(j));lastRemote=j;where='claude'}catch(e){where=e&&(e.code==='unavailable'||e.code==='resource_exhausted')?where:'device';if(where!=='device')timer=setTimeout(push,20000)}finally{busy=false}
+  if(pack(S)!==lastRemote&&where==='claude')timer=setTimeout(push,4000)}
+async function connect(){if(!self.claude||!claude.use)return;
+  claude.use('tts').then(t=>{if(t){tts=t;try{t.onState(x=>{if(x.state==='idle')talkOff()})}catch(e){}if(!ses)view()}}).catch(()=>{});
+  try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
+    ref=db.doc('data/users/'+id+'/progress');
+    ref.onSnapshot(sn=>{if(sn.metadata.hasPendingWrites)return;
+      if(sn.exists){try{const r=unpack(sn.data());S=merge(S,r);if(!sn.metadata.fromCache)lastRemote=pack(r);local()}catch(e){if(!sn.metadata.fromCache){ref=null;where='device';return}}}
+      if(!sn.metadata.fromCache){remoteOK=true;where='claude';if(pack(S)!==lastRemote)save()}
+      if(!ses&&!$('#ov').firstChild&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))view()},()=>{ref=null;remoteOK=false;where='device'});
+  }catch(e){}}
+addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
+
+/* ---------- audio ---------- */
+let tts=null,voice=null,devBad=false;const SY=self.speechSynthesis;
+function voices(){try{const v=SY.getVoices().filter(x=>/^fr/i.test(x.lang));voice=v.find(x=>/fr[-_]FR/i.test(x.lang)&&/enhanced|premium|natural|google/i.test(x.name))||v.find(x=>/fr[-_]FR/i.test(x.lang))||v[0]||null}catch(e){}}
+if(SY){voices();try{SY.addEventListener('voiceschanged',voices)}catch(e){}}
+const hasA=()=>(voice&&!devBad)||tts;
+function talkOff(){document.querySelectorAll('.spk.on').forEach(b=>b.classList.remove('on'))}
+function viaClaude(t,rate){if(!tts)return talkOff();tts.speak(t,{language:'fr-FR',rate:Math.max(.7,Math.min(1.2,rate))}).then(talkOff,e=>{talkOff();if(e&&e.code==='not_granted'){tts=null}})}
+function say(t,slow,btn){t=t.replace(/\.\.\./g,' ');talkOff();if(btn)btn.classList.add('on');const rate=slow?.65:+S.o.rate||.85;
+  const useDev=voice&&!devBad&&S.o.voice!=='claude'||!tts;
+  if(!useDev)return viaClaude(t,rate);if(!voice||!SY)return talkOff();
+  try{SY.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.voice=voice;u.rate=rate;let on=false;u.onstart=()=>on=true;u.onend=talkOff;u.onerror=talkOff;self._u=u;SY.speak(u);
+    if(tts)setTimeout(()=>{if(!on&&self._u===u){devBad=true;SY.cancel();viaClaude(t,rate)}},1800)}catch(e){devBad=true;viaClaude(t,rate)}}
+let lastSay='';
+const auto=t=>{lastSay=t;if(S.o.auto&&hasA())say(t)};
+const spk=(t,sm)=>hasA()?`<button class="spk${sm?' sm':''}" data-a="say" data-v="${esc(t)}" aria-label="Play audio">${ic('spk')}</button>`:'';
+
+/* ---------- scheduling ---------- */
+const kid=k=>k.slice(2),kind=k=>k[0];
+const card=k=>S.c[k]||{st:0,s:0,d:0,due:0,last:0,reps:0,lap:0,step:0,ok:0,m:0};
+const log=()=>S.l[today()]||(S.l[today()]={});
+const off=i=>S.p[i]&&S.p[i][0];
+const live=k=>kind(k)==='g'?LS.has(kid(k)):WD.has(kid(k))&&!off(kid(k));
+function grade(k,g,opt={}){const now=Date.now(),c={...card(k)},days=c.last?today()-dayNum(c.last):0;
+  const spaced=c.st===2&&days>0,n=FS.answer(c,g,days,opt);
+  const L=log();L.r=(L.r||0)+1;if(spaced){L.a=(L.a||0)+1;if(g>1)L.b=(L.b||0)+1}
+  Object.assign(c,{st:n.st,s:n.s,d:n.d,step:n.step,last:now,m:now,reps:c.reps+1});if(g===1&&spaced)c.lap++;if(spaced&&g>1||opt.known)c.ok++;
+  c.due=n.days?dayStart(today()+FS.fuzz(n.days)):now+n.min*MIN;S.c[k]=c;save();return c}
+const wait=(k,g)=>{const c=card(k),n=FS.answer(c,g,c.last?today()-dayNum(c.last):0);if(!n.days)return n.min<60?Math.round(n.min)+' min':'1 h';return n.days<30?n.days+' d':n.days<365?Math.round(n.days/30.4)+' mo':(n.days/365).toFixed(1)+' yr'};
+const dueNow=(t=Date.now())=>Object.keys(S.c).filter(k=>S.c[k].st===2&&S.c[k].due<=t&&live(k));
+const learning=()=>Object.keys(S.c).filter(k=>(S.c[k].st===1||S.c[k].st===3)&&live(k));
+const met=i=>card('r:'+i).st>0||card('r:'+i).s>0;
+const CAP=60;
+function newWords(max){ // chosen unit first, never more than 3 from a tight set such as colors or months
+  const pick=[],tight={},seen=new Set(),all=[...S.o.next.map(i=>WD.get(i)),...DATA.words.filter(w=>w.u===S.o.focus),...DATA.words];
+  for(const w of all){if(pick.length>=max)break;if(!w||seen.has(w.i)||met(w.i)||off(w.i))continue;seen.add(w.i);
+    if(w.t){if((tight[w.t]||0)>=3)continue;tight[w.t]=(tight[w.t]||0)+1}pick.push(w.i)}return pick}
+const newLeft=()=>dueNow().length>CAP?0:Math.max(0,S.o.n-(log().n||0));
+const prodNew=()=>{const left=Math.max(0,Math.max(S.o.n,3)-(log().q||0));return dueNow().length>CAP?[]:DATA.words.filter(w=>!off(w.i)&&card('r:'+w.i).ok>0&&!card('p:'+w.i).st).slice(0,left).map(w=>'p:'+w.i)};
+const nextLesson=()=>LESSONS.find(l=>!S.g[l.id]);
+const lessonToday=()=>!log().g&&nextLesson();
+
+/* ---------- checking typed answers ---------- */
+const base=s=>s.normalize('NFC').toLowerCase().replace(/[’‘`´]/g,"'").replace(/œ/g,'oe').replace(/[.!?…,]/g,' ').replace(/-/g,' ').replace(/\s*'\s*/g,"'").replace(/\s+/g,' ').trim();
+const ref90=s=>/(^| )(sûr|dû)( |$)/.test(s)?s:s.replace(/î/g,'i').replace(/û/g,'u');
+const bareA=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
+const ART=/^(les |le |la |l'|une |un |des )/;
+function answers(w){const a=[w.fr,...(w.a||[])];if(w.f)a.push(w.f);
+  if(/^[mf]/.test(w.k))for(const x of[...a]){const b=x.replace(ART,'');if(w.k[1]==='p')a.push('des '+b);else{if(w.k!=='f')a.push('un '+b);if(w.k!=='m')a.push('une '+b)}}return a}
+function judge(txt,list,w){const t=ref90(base(txt)),L=list.map(x=>ref90(base(x)));if(!t)return{g:0};
+  if(L.includes(t))return{g:3};
+  if(w&&/^[mf]/.test(w.k)){const bt=t.replace(ART,''),hit=L.find(x=>x.replace(ART,'')===bt);
+    if(hit){if(!ART.test(t))return{g:2,why:'Right word. Learn it with its article.'};
+      const fem=/^(la|une) /.test(t),mas=/^(le|un) /.test(t);if(fem&&w.k[0]==='m'&&w.k!=='mf'||mas&&w.k==='f')return{g:1,why:`Right word, wrong gender. It's ${w.k[0]==='m'?'masculine':'feminine'}.`};
+      return{g:2,why:'Right word. Check the article.'}}}
+  if(w&&w.k==='v'&&/^s(e |')/.test(L[0])&&L[0].replace(/^s(e |')/,'')===t)return{g:2,why:'Almost. This verb needs its little word: se.'};
+  const k=L.find(x=>bareA(x)===bareA(t));if(k)return/^(ou|la|a)$/.test(bareA(k))?{g:1,why:'The accent changes the meaning here.'}:{g:2,why:'Right word. Look at the accent.'};
+  const c=L.find(x=>x.length>=5&&lev(bareA(x),bareA(t))===1);if(c)return{g:1,typo:true};
+  return{g:1}}
+
+/* ---------- pages ---------- */
+let tab='day',ses=null,q='',unit='all',open=null;
+const TABS=[['day','Today'],['words','Words'],['gram','Grammar'],['talk','Talk'],['prog','Progress']];
+const plural=(n,a,b=a+'s')=>`${n} ${n===1?a:b}`;
+const frDate=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/ 1 /,' 1er ');
+const active=n=>{const l=S.l[n];return l&&(l.r||l.s||l.g||l.t)};
+function streak(){let n=0,rest=0,d=today();if(!active(d))d--;for(;;d--){if(active(d)){n++;rest=0}else if(++rest>2)break}return n}
+function vDay(){const L=log(),rv=dueNow().length+learning().length,nw=Math.min(newLeft(),newWords(newLeft()).length)+prodNew().length,le=lessonToday(),sn=sentPool().length>=3&&(L.s||0)<3?3-(L.s||0):0;
+  const did=L.r||L.s||L.g,left=rv+nw+(le?1:0)+sn,d=new Date(Date.now()-ROLL*3600000),mon=today()-(d.getDay()+6)%7;
+  const li=(n,t,ok,no)=>`<li class="${n?'':'done'}"><b>${n||(no?'':'✓')}</b><span>${n?t:ok}</span></li>`;const st=streak(),nxt=newWords(newLeft()||S.o.n).map(i=>WD.get(i)),met0=!Object.keys(S.c).length;
+  M.innerHTML=`<div class="hero seyes"><div class="w"><p class="date" lang="fr"><span>${esc(frDate(d))}</span></p><p>${esc(d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</p>
+  <ul class="plan">${li(rv,rv===1?'card to review':'cards to review','No cards to review')}${li(nw,nw===1?'new card':'new cards',dueNow().length>CAP?'New words wait until reviews drop under '+CAP:'New words done')}${li(le?1:0,le?'grammar lesson: '+esc(le.t):'',nextLesson()?'Grammar done for today':'All grammar lessons finished')}${li(sn,'sentences to build',sentPool().length<3?'Sentences open after your first words':'Sentences done',sentPool().length<3)}</ul>
+  <button class="go" data-a="start">${left?(did?'Keep going':'Start today\'s session'):'Practice extra sentences'}</button></div></div>
+  <div class="w"><section><h2><span class="hl">This week</span></h2><div class="week">${['L','M','M','J','V','S','D'].map((x,i)=>{const n=mon+i;return`<div>${x}<i class="${active(n)?'on':''}${n===today()?' now':''}">${active(n)?ic('ck'):''}</i></div>`}).join('')}</div>
+  <p class="note">${st?plural(st,'day')+' of practice in a row. Up to two rest days won\'t break it.':'One short session is enough to begin. Rest days are part of the plan.'}</p></section>
+  <section><h2><span class="hl">Coming up</span></h2><p class="note">From ${esc(DATA.units.find(u=>u.id===S.o.focus).en)}. ${met0?'Already know some? Tap "I know this" when a word shows up and it moves far ahead.':''}</p>${nxt.map(w=>row(w)).join('')||'<p>Every word is in your review pile. Nice work.</p>'}<button class="lk" data-a="tab" data-v="words">Choose a different topic</button></section></div>`}
+const stat=i=>{const a=card('r:'+i),b=card('p:'+i);return!a.st?'':a.s>=21&&b.s>=7?'b':'a'};
+const gen=w=>w.k==='m'||w.k==='mp'?'masculine':w.k==='f'||w.k==='fp'?'feminine':'';
+const row=w=>`<button class="li" data-a="word" data-v="${w.i}"><i class="st ${stat(w.i)}"></i><span><b lang="fr">${F(w.fr)}</b><small>${esc(w.en)}${off(w.i)?' (paused)':''}</small></span></button>`;
+function vWords(){M.innerHTML=`<div class="w"><h2><span class="hl">Words</span></h2><p class="note">435 everyday words and phrases, each checked in at least two sources.</p>
+  <div style="display:grid;gap:10px;margin-top:12px"><input class="srch" id="q" type="search" placeholder="Search French or English" aria-label="Search words" value="${esc(q)}" autocapitalize="off"><select class="srch" id="unit" aria-label="Topic"><option value="all">All topics</option>${DATA.units.map(u=>`<option value="${u.id}"${unit===u.id?' selected':''}>${esc(u.en)}</option>`).join('')}</select></div>
+  <div class="lg"><span><i class="st"></i>not started</span><span><i class="st a"></i>learning</span><span><i class="st b"></i>known</span></div><div id="list"></div></div>`;list()}
+function list(){const f=bareA(base(q)),el=$('#list');if(!el)return;const hit=w=>!f||bareA(base(w.fr)).includes(f)||bareA(base(w.en)).includes(f);
+  el.innerHTML=DATA.units.filter(u=>unit==='all'||u.id===unit).map(u=>{const all=DATA.words.filter(w=>w.u===u.id),ws=all.filter(hit);if(!ws.length)return'';const n=all.filter(w=>met(w.i)).length;
+    return`<details ${f||unit!=='all'||open===u.id?'open':''}><summary>${esc(u.en)}<span class="note" style="margin-left:10px;font-weight:400">${n} of ${all.length}</span></summary><div style="gap:0"><button class="lk" style="text-align:left" data-a="focus" data-v="${u.id}">${S.o.focus===u.id?'You are learning this topic now':'Learn this topic next'}</button>${ws.map(row).join('')}</div></details>`}).join('')||'<p style="padding:20px 0">No match. Try fewer letters, or the English word.</p>'}
+const srcs=w=>w.s.map(s=>s[0]==='@'?`<a href="${DATA.web[s.slice(1)][1]}">${esc(DATA.web[s.slice(1)][0])}</a>`:s).join(', ');
+function word(i){const w=WD.get(i),r=card('r:'+i),p=card('p:'+i),t=c=>!c.st?'not started':c.st!==2?'learning':'next in '+plural(Math.max(0,dayNum(c.due)-today()),'day');
+  $('#ov').innerHTML=`<div class="ov" data-a="shut"><div role="dialog" aria-modal="true" aria-label="${esc(w.fr)}" data-a="stay"><div class="row"><div style="flex:1"><h3 style="font-size:27px" lang="fr">${F(w.fr)}</h3><p>${esc(w.en)}</p></div>${spk(sayW(w))}</div>
+  <p class="note">${[gen(w),w.f?'feminine form: '+w.f:'',w.p?'/'+w.p+'/':''].filter(Boolean).map(esc).join(', ')}</p>${exBox(w)}${w.n?`<p class="pin">${esc(w.n)}</p>`:''}
+  <p class="note">Understanding it: ${t(r)}. Saying it: ${t(p)}.</p><p class="src">Meaning checked in: ${srcs(w)}.${w.g?' Gender checked in: '+w.g.map(s=>s[0]==='@'?esc(DATA.web[s.slice(1)][0]):s).join(', ')+'.':''}</p>
+  <div class="two">${met(i)?`<button class="go alt" data-a="again" data-v="${i}">Start over</button>`:`<button class="go alt" data-a="know" data-v="${i}">I know this</button>`}<button class="go alt" data-a="pause" data-v="${i}">${off(i)?'Unpause':'Pause'}</button></div>${met(i)||off(i)?'':`<button class="go" data-a="nextup" data-v="${i}">Learn it next</button>`}<button class="lk" data-a="shut">Close</button></div></div>`;$('#ov .go')?.focus({preventScroll:true})}
+const sayW=w=>w.c?w.c.split('~')[0]:w.fr;
+const exBox=w=>`<div class="ex">${spk(w.ex,1)}<div><p lang="fr">${F(w.ex)}</p><p>${esc(w.xe)}</p></div></div>`;
+function vGram(){M.innerHTML=`<div class="w"><h2><span class="hl">Grammar</span></h2><p class="note">One short lesson a day is plenty. Finished lessons come back in your reviews.</p><div style="margin-top:8px">${LESSONS.map(l=>`<button class="li" data-a="lesson" data-v="${l.id}"><i class="st ${S.g[l.id]?(card('g:'+l.id).s>=21?'b':'a'):''}"></i><span><b>${esc(l.t)}</b></span></button>`).join('')}</div>
+  <section><h2><span class="hl">Drills</span></h2><button class="li" data-a="drill" data-v="verb"><span><b>Verb forms</b><small>Ten quick forms, present tense</small></span></button><button class="li" data-a="drill" data-v="num"><span><b>Numbers 0 to 100</b><small>Read or hear a number, type the digits</small></span></button></section>
+  <section><h2><span class="hl">Verb tables</span></h2><select class="srch" id="vb" aria-label="Verb">${Object.keys(DATA.conj).map(v=>`<option>${v}</option>`).join('')}</select><div id="vt" style="margin-top:12px">${cj('être')}</div><p class="src" style="margin-top:10px">Every form matches in the Lefff lexicon and the Verbiste tables.</p></section></div>`}
+const vow=/^[aeiouyéèêëàâîïôûùœh]/i,PR=['je','tu','il / elle / on','nous','vous','ils / elles'];
+const cj=v=>`<table><caption><b class="hl b">${v}</b></caption>${DATA.conj[v].map((x,i)=>`<tr><td>${i===0&&vow.test(x)?"j'":PR[i]}</td><td lang="fr">${x}</td></tr>`).join('')}</table>`;
+function vTalk(){M.innerHTML=`<div class="w"><h2><span class="hl">Conversations</span></h2><p class="note" style="margin-top:6px"><span class="hl o">Orange</span> is the other person. <span class="hl b">Blue</span> is you. Build your line, then say it out loud.</p><div style="margin-top:8px">${TALKS.map(t=>`<button class="li" data-a="talk" data-v="${t.id}"><i class="st ${S.g['t:'+t.id]?'b':''}"></i><span><b>${esc(t.t)}</b><small>${t.l.filter(x=>x[0]==='y').length} lines for you</small></span></button>`).join('')}</div></div>`}
+function vProg(){const ks=Object.keys(S.c),nr=DATA.words.filter(w=>met(w.i)).length,kn=DATA.words.filter(w=>stat(w.i)==='b').length;let a=0,b=0;for(const k in S.l)if(+k>today()-30){a+=S.l[k].a||0;b+=S.l[k].b||0}
+  const fc=[...Array(7)].map((_,i)=>ks.filter(k=>live(k)&&S.c[k].st&&(i?dayNum(S.c[k].due)===today()+i:dayNum(S.c[k].due)<=today())).length),mx=Math.max(1,...fc);
+  const days=Object.keys(S.l).filter(active).length;
+  const sync={claude:'Saved to your Claude account. It follows you to any device where you open this page.',device:'Saved in this browser on this device. Copy a backup now and then.',none:'This browser is blocking storage. Copy a backup before you close the page.'}[where];
+  M.innerHTML=`<div class="w"><h2><span class="hl">Progress</span></h2><div class="big3" style="margin-top:14px"><div><b>${nr}</b><span>words started</span></div><div><b>${kn}</b><span>words known</span></div><div><b>${days}</b><span>days practiced</span></div></div>
+  <p class="note" style="margin-top:14px">${a>=20?`You remembered ${Math.round(100*b/a)}% of spaced reviews in the last 30 days. The target is about 90%.`:'After 20 spaced reviews, your memory score shows up here. The target is about 90%.'}</p>
+  <section><h2><span class="hl">Reviews ahead</span></h2><div class="fc">${fc.map((n,i)=>`<div><span>${i?new Date(dayStart(today()+i)).toLocaleDateString('en-US',{weekday:'short'}):'Today'}</span><i style="width:${100*n/mx}%"></i><b>${n}</b></div>`).join('')}</div></section>
+  <section><h2><span class="hl">Settings</span></h2>
+  <div class="set"><label for="sn">New words a day: <b id="snv">${S.o.n}</b></label><input type="range" id="sn" min="0" max="10" value="${S.o.n}"></div>
+  <p class="note" style="padding:8px 0">Every extra word a day grows into roughly ten extra reviews a day. Five fits a 10 to 15 minute session.</p>
+  <div class="set"><label for="sa">Play French automatically</label><input type="checkbox" id="sa" ${S.o.auto?'checked':''}></div>
+  <div class="set"><label for="sr">Speaking speed</label><select id="sr">${[[.7,'Slow'],[.85,'Learner'],[1,'Normal']].map(([v,t])=>`<option value="${v}"${+S.o.rate===v?' selected':''}>${t}</option>`).join('')}</select></div>
+  ${voice&&tts?`<div class="set"><label for="sv">Voice</label><select id="sv"><option value="auto">Phone's French voice</option><option value="claude"${S.o.voice==='claude'?' selected':''}>Claude's voice</option></select></div>`:''}
+  <p style="padding:12px 0">${hasA()?`<button class="lk" data-a="say" data-v="Bonjour, je parle français.">Test the audio</button>`:'<span class="pin" style="display:block">No French voice was found here. Everything still works by reading. Adding a French voice in your phone\'s speech settings turns audio on.</span>'}</p></section>
+  <section><h2><span class="hl">Your data</span></h2><p class="note">${sync}</p><div class="two" style="margin-top:12px"><button class="go alt" data-a="copy">Copy backup</button><button class="go alt" data-a="imp">Restore backup</button></div><div id="io" style="margin-top:12px"></div><button class="lk" data-a="reset">Erase all progress</button><claude-share></claude-share></section>
+  <section><h2><span class="hl">How it works</span></h2>
+  <details><summary>Why it's built this way</summary><div><p><b>Spacing.</b> A review of 48 experiments found that spacing out practice has a medium to large effect on learning a second language. Spreading gaps evenly or widening them worked equally well, so the app lets your memory decide.</p><p><b>The schedule.</b> It runs FSRS-6, the scheduler Anki uses, aiming for 90% recall. In public benchmarks it predicts forgetting far better than the older SM-2 method. This version was tested against the official library.</p><p><b>Both directions.</b> You first learn to understand a word. Once that sticks, you learn to produce it by typing.</p><p><b>Mixed sets.</b> Learning a whole list of colors or months at once causes mix-ups, so you get at most three from one set in a day.</p><p><b>Grammar.</b> Short, direct explanations followed by practice beat picking it up by exposure alone in the classic comparisons.</p><p><b>A hard stop.</b> Each day has an end. Rest days don't wipe out your run, because one missed day doesn't undo a habit.</p></div></details>
+  <details><summary>Where the French comes from</summary><div><p>Every word's meaning is confirmed by at least two of these: FreeDict, Apertium, Wiktionary, WOLF (French WordNet), Unicode CLDR, Verbiste, or the language sites named on the word's page. Genders match in at least two of Lexique 3.83, Lefff, FreeDict and Apertium.</p><p>Verb tables match in both Lefff and Verbiste. Each grammar lesson lists its sources.</p><p><b>What isn't double sourced:</b> Claude wrote the example sentences and conversations with these words and rules. A program checked their spelling, gender and verb agreement, but no teacher has read them. If one looks off, trust the grammar lesson first.</p><p>Pronunciation symbols show only where Lexique and FreeDict agree.</p></div></details></section></div>`}
+function view(){if(ses)return;document.body.classList.remove('in-s');$('#top').hidden=true;$('#nav').innerHTML=TABS.map(([k,t])=>`<button data-a="tab" data-v="${k}"${tab===k?' aria-current="page"':''}>${ic(k)}${t}</button>`).join('');
+  const y=M.scrollTop,k=M.dataset.t===tab;({day:vDay,words:vWords,gram:vGram,talk:vTalk,prog:vProg})[tab]();M.dataset.t=tab;M.scrollTop=k?y:0}
+
+/* ---------- sessions ---------- */
+// ses.q holds screens to show; daily sessions refill it from the schedule
+const PROPER=/^(Paul|Marie|Camille|Anne|Alex|Paris|Lyon|France|Noël|Canada)/;
+const tok=s=>s.replace(/ ([?!:;])/g,'$1').split(' ').map((t,i)=>{t=t.replace(/[.,!?:;]+$/,'');return i===0&&!PROPER.test(t)&&!/^[A-Z]'[A-Z]/.test(t)?t[0].toLowerCase()+t.slice(1):t}).filter(Boolean);
+const sentPool=()=>DATA.words.filter(w=>met(w.i)&&!off(w.i)&&tok(w.ex).length>2);
+function sentences(n){const kn=new Set();for(const w of DATA.words)if(met(w.i))base(w.fr+' '+(w.f||'')).split(/[ ']/).forEach(x=>kn.add(x));
+  return shuf(sentPool()).map(w=>[w,base(w.ex).split(/[ ']/).filter(x=>x.length>2&&!kn.has(x)).length]).sort((a,b)=>a[1]-b[1]).slice(0,n*3).map(x=>x[0]).slice(0,Math.max(n,1)*2).sort(()=>Math.random()-.5).slice(0,n)
+   .map((w,i)=>({t:'build',fr:w.ex,en:w.xe,ear:i%2===1&&!!hasA(),s:1}))}
+function start(q,o={}){ses={q,done:0,ok:0,all:0,undo:null,daily:false,...o};document.body.classList.add('in-s');$('#top').hidden=false;go()}
+function daily(){const rv=shuf(dueNow()).slice(0,CAP);const words=newWords(newLeft()),pr=prodNew(),mix=[];for(let i=0;i<Math.max(words.length,pr.length);i++){if(words[i])mix.push({t:'intro',i:words[i]});if(pr[i])mix.push({t:'card',k:pr[i]})}
+  const L=log(),q=[...rv.map(k=>({t:'card',k})),...mix];if(lessonToday())q.push({t:'lesson',l:nextLesson(),opt:1});
+  const n=3-(L.s||0);if(n>0)q.push({t:'sent',n});if(!q.length&&!learning().length){const s=sentences(5);if(!s.length)return start([{t:'lesson',l:nextLesson()||LESSONS[0]}]);return start(s,{extra:1})}
+  start(q,{daily:true})}
+function go(){const now=Date.now();let it=null;
+  if(ses.daily){const L=learning().filter(k=>S.c[k].due<=now&&k!==ses.lastK).sort((a,b)=>S.c[a].due-S.c[b].due);if(L.length)it={t:'card',k:L[0]}}
+  while(!it&&ses.q.length){it=ses.q.shift();if(it.t==='sent'){ses.q.unshift(...sentences(it.n));it=null}else if(it.t==='card'&&!live(it.k))it=null}
+  if(!it&&ses.daily){const L=learning().filter(k=>S.c[k].due<=now+20*MIN).sort((a,b)=>S.c[a].due-S.c[b].due);const k=L.find(x=>x!==ses.lastK)||L[0];if(k)it={t:'card',k}}
+  if(!it)return finish();ses.it=it;ses.lastK=it.k;ses.st={};bar();draw()}
+function bar(){const left=ses.q.reduce((n,x)=>n+(x.t==='sent'?x.n:1),0)+(ses.daily?learning().length:0)+1;$('#top').innerHTML=`<button data-a="quit" aria-label="Leave session">${ic('x')}</button><div class="pg" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(100*ses.done/(ses.done+left))}"><i style="width:${100*ses.done/(ses.done+left)}%"></i></div><button data-a="undo" aria-label="Undo last answer"${ses.undo?'':' disabled'}>${ic('undo')}</button>`}
+const next=()=>{ses.done++;go()};
+function commit(k,g,o){ses.undo={k,c:S.c[k]?{...S.c[k]}:null,l:JSON.stringify(log()),it:ses.it};if(kind(k)==='p'&&!card(k).st)log().q=(log().q||0)+1;grade(k,g,o);ses.all++;if(g>1)ses.ok++;next()}
+const page=(sheet,body)=>{M.innerHTML=`<div class="s"><div class="sheet seyes">${sheet}</div><div class="body">${body}</div></div>`;M.scrollTop=0;M.dataset.t='s'};
+const cue=t=>`<span class="cue">${t}</span>`;
+function draw(){const it=ses.it;({intro:dIntro,card:dCard,lesson:dLesson,quiz:dQuiz,build:dBuild,talk:dTalk,num:dNum})[it.t](it)}
+function dIntro(it){const w=WD.get(it.i);auto(sayW(w));
+  page(`${cue('New')}<p class="big" lang="fr">${F(w.fr)}</p>${w.p?`<span class="ipa">/${w.p}/</span>`:''}<p class="mean">${esc(w.en)}</p>${spk(sayW(w))}`,
+  `<p class="note">${[gen(w),w.f?'feminine form: '+w.f:''].filter(Boolean).join(', ')}</p>${exBox(w)}${w.n?`<p class="pin">${esc(w.n)}</p>`:''}<p class="note">Say it out loud once or twice.</p><div class="sp"></div><button class="go" data-a="got">Got it</button><button class="go alt" data-a="known">I know this already</button>`)}
+function options(w,f,n=3){const same=DATA.words.filter(x=>x.i!==w.i&&x[f]!==w[f]&&x.k[0]===w.k[0]&&!x.en.split(/[,(]/).some(e=>w.en.includes(e.trim())&&e.trim().length>2));
+  const near=shuf(same.filter(x=>met(x.i)||x.u===w.u)),far=shuf(same);const out=[];for(const x of[...near,...far,...shuf(DATA.words)]){if(out.length>=n)break;if(x.i!==w.i&&!out.some(y=>y[f]===x[f]||y.en===x.en)&&x[f]!==w[f])out.push(x)}return shuf([w,...out])}
+function dCard(it){const k=it.k,c=card(k),st=ses.st;if(kind(k)==='g')return dRule(k);const w=WD.get(kid(k)),rec=kind(k)==='r';st.w=w;
+  const mc=c.st<=1&&(rec||c.reps===0)||c.st===3&&c.lap>=2&&!rec;
+  if(mc){st.o=st.o||options(w,rec?'en':'fr');const ear=rec&&c.step===1&&hasA()&&!st.read;
+    if(!st.said&&rec){st.said=1;auto(sayW(w))}
+    page(rec?`${cue(ear?'Listen. What does it mean?':'What does it mean?')}${ear?'':`<p class="big" lang="fr">${F(w.fr)}</p>`}${spk(sayW(w))}${ear?'<button class="lk" data-a="read" style="background:var(--page)">I can\'t listen right now</button>':''}`:`${cue('How do you say it in French?')}<p class="big">${esc(w.en)}</p>`,
+    `<div class="opts o2">${st.o.map((x,n)=>`<button class="opt" data-a="pick" data-v="${n}"${rec?'':' lang="fr"'}>${rec?esc(x.en):F(x.fr)}</button>`).join('')}</div><div id="fb"></div>`);return}
+  if(rec){if(!st.said){st.said=1;auto(sayW(w))}
+    page(`${cue('What does it mean?')}<p class="big" lang="fr">${F(w.fr)}</p>${w.p?`<span class="ipa">/${w.p}/</span>`:''}${st.show?`<p class="mean">${esc(w.en)}</p>`:''}${spk(sayW(w))}`,
+    st.show?`${exBox(w)}${w.n?`<p class="pin">${esc(w.n)}</p>`:''}<div class="sp"></div><p class="note">How well did you know it?</p><div class="gr">${['Forgot','Hard','Good','Easy'].map((t,n)=>`<button data-a="rate" data-v="${n+1}">${t}<small>${wait(k,n+1)}</small></button>`).join('')}</div>`:`<div class="sp"></div><button class="go" data-a="show">Show answer</button>`);return}
+  typed(esc(w.en),w.k[0]==='m'||w.k[0]==='f'?'Type it in French, with its article':w.k==='v'?'Type the French verb':'Type it in French',w)}
+const KEYS="éèêëàâçîïôùûœ'".split('');
+function typed(big,c,w,hint=true){page(`${cue(c)}<p class="big">${big}</p>`,`<form id="f" autocomplete="off" style="display:grid;gap:12px"><input class="fld" id="a" lang="fr" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer in French"><div class="keys">${KEYS.map(x=>`<button type="button" data-a="key" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div><button class="go">Check</button></form>${hint?'<button class="lk" data-a="hint">Show the first letters</button>':''}<div id="fb"></div>`);$('#a').focus({preventScroll:true})}
+function check(){const st=ses.st,it=ses.it,a=$('#a');if(!a||st.res)return;
+  if(it.t==='quiz'||it.t==='card'&&kind(it.k)==='g'){if(!a.value.trim())return;const j=judge(a.value,[st.x[2]]);if(j.typo&&!st.ty){st.ty=1;$('#fb').innerHTML='<p class="fb no">So close. One letter is off. Try again.</p>';return}return ruleEnd(j.g>=2,j.g===2?j.why:'')}
+  if(it.t==='num'){if(!a.value.trim())return;const ok=+a.value===it.n;st.res=1;ses.all++;if(ok)ses.ok++;$('#f').remove();$('#fb').innerHTML=`<p class="fb ${ok?'ok':'no'}">${ok?'Oui !':'Not quite.'}</p><p style="font-size:21px"><b>${it.n}</b>, <span lang="fr">${num(it.n)}</span></p><br><button class="go" data-a="next">Continue</button>`;$('#fb .go').focus();return}
+  const w=st.w,j=judge(a.value,answers(w),w);if(!j.g)return;if(j.typo&&!st.ty){st.ty=1;$('#fb').innerHTML='<p class="fb no">So close. One letter is off. Try again.</p>';a.focus();return}
+  let g=j.g;if(g>2&&(st.hint||st.ty))g=2;st.res=g;const v=a.value;$('#f').remove();$('[data-a=hint]')?.remove();lastSay=sayW(w);auto(sayW(w));
+  $('#fb').innerHTML=`<div style="display:grid;gap:12px"><p class="fb ${g>1?'ok':'no'}">${g===3?'Oui, parfait !':g===2?'Good, with a small slip.':'Not this time.'}</p>${j.why?`<p class="pin">${esc(j.why)}</p>`:''}${g<3?`<p class="note">You wrote: ${esc(v)}</p>`:''}<div class="row"><p style="font-size:26px;font-weight:700;flex:1" lang="fr">${F(w.fr)}</p>${spk(sayW(w))}</div>${exBox(w)}${w.n?`<p class="pin">${esc(w.n)}</p>`:''}<button class="go" data-a="rate" data-v="${g}">Continue</button>${g===3?'<button class="lk" data-a="rate" data-v="4">Too easy, show it later</button>':g===1?'<button class="lk" data-a="rate" data-v="3">My answer was right</button>':''}</div>`;$('#fb .go').focus()}
+function pick(n,b){const st=ses.st,it=ses.it;if(st.res)return;const w=st.w,ok=st.o[n]===w,rec=kind(it.k)==='r';st.res=1;document.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(st.o[i]===w)x.classList.add('good')});if(!ok)b.classList.add('bad');
+  if(!rec||!st.said)auto(sayW(w));$('#fb').innerHTML=`<div style="display:grid;gap:12px"><p class="fb ${ok?'ok':'no'}">${ok?'Oui !':'Not quite.'} <span lang="fr" style="color:var(--ink)">${F(w.fr)}</span><span style="color:var(--ink);font-weight:400">, ${esc(w.en)}</span></p>${exBox(w)}<button class="go" data-a="rate" data-v="${ok?3:1}">Continue</button></div>`;$('#fb .go').focus({preventScroll:true});$('#fb').scrollIntoView({block:'end'})}
+/* grammar */
+function dLesson(it){const l=it.l;page(`<h2 style="background:var(--page);padding:0 8px;border-radius:4px;line-height:1.7"><span class="hl">${esc(l.t)}</span></h2>`,
+  `${l.r.map(p=>`<p>${F(p)}</p>`).join('')}${l.cj?`<div class="cj">${l.cj.map(cj).join('')}</div>`:''}${l.tb?`<table>${l.tb.map(([a,b])=>`<tr><td>${F(a)}</td><td>${F(b)}</td></tr>`).join('')}</table>`:''}${l.x.map(x=>`<div class="ex">${spk(x[0],1)}<div><p lang="fr"><b>${F(x[0])}</b></p><p>${esc(x[1])}</p></div></div>`).join('')}<p class="pin">${F(l.n)}</p><p class="src">Checked in: ${l.s.map(s=>`<a href="${SRC[s][1]}">${esc(SRC[s][0])}</a>`).join(', ')}.</p><button class="go" data-a="practice">Practice it</button>${it.opt?'<button class="lk" data-a="skip">Skip for today</button>':''}`)}
+function rule(x,l,small){const st=ses.st;st.x=x;st.l=l;if(x[0]==='t'){typed(`<span lang="fr" style="font-size:.72em">${F(x[1])}</span>`,'Type the missing form',null,false);return}
+  st.o=st.o||shuf(x[2]);page(`${cue(small?esc(l.t):'Pick the right one')}<p class="big" style="font-size:clamp(23px,6.6vw,32px)">${F(x[1])}</p>`,`<div class="opts">${st.o.map((o,n)=>`<button class="opt" data-a="rpick" data-v="${n}">${F(o)}</button>`).join('')}</div><div id="fb"></div>`)}
+const dQuiz=it=>rule(it.x,it.l);
+function dRule(k){const l=LS.get(kid(k)),st=ses.st;st.x=st.x||shuf(l.q)[0];rule(st.x,l,1)}
+const help=(x,l)=>{const v=(x[1].match(/\(([^)]+)\)$/)||[])[1];if(x[0]==='t'&&DATA.conj[v])return`<div class="cj">${cj(v)}</div>`;return l&&l.r?`<details><summary>See the rule</summary><div>${l.r.map(p=>`<p>${F(p)}</p>`).join('')}${l.tb?`<table>${l.tb.map(([a,b])=>`<tr><td>${F(a)}</td><td>${F(b)}</td></tr>`).join('')}</table>`:''}<p class="pin">${F(l.n)}</p></div></details>`:''};
+function ruleEnd(ok,why=''){const st=ses.st,it=ses.it,l=st.l,x=st.x,a=x[0]==='t'?x[2]:x[2][0];st.res=1;ses.all+=it.t==='quiz'?1:0;if(ok&&it.t==='quiz')ses.ok++;if(it.t==='quiz'&&l&&l.id){ses.le=ses.le||{};(ses.le[l.id]=ses.le[l.id]||[]).push(ok?1:0)}$('#f')?.remove();
+  const full=x[1].includes('___')?x[1].replace('___',a).replace(/ \([^)]*\)/g,'').replace("' ","'"):a;
+  $('#fb').innerHTML=`<div style="display:grid;gap:12px"><p class="fb ${ok?'ok':'no'}">${ok?'Oui !':'Not quite.'}</p>${why?`<p class="pin">${esc(why)}</p>`:''}<p style="font-size:20px" lang="fr"><b>${F(full)}</b></p>${ok?'':help(x,l)}<button class="go" data-a="${it.t==='quiz'?'next':'rate'}" data-v="${ok?3:1}">Continue</button></div>`;$('#fb .go').focus({preventScroll:true});$('#fb').scrollIntoView({block:'end'})}
+/* numbers: 0 to 100 */
+const U='zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf'.split(' '),TN={2:'vingt',3:'trente',4:'quarante',5:'cinquante',6:'soixante'};
+const num=n=>n<20?U[n]:n===100?'cent':n<70?TN[Math.floor(n/10)]+(n%10===1?' et un':n%10?'-'+U[n%10]:''):n<80?'soixante'+(n===71?' et onze':'-'+U[n-60]):n===80?'quatre-vingts':'quatre-vingt-'+U[n-80];
+self._num=num;
+function dNum(it){const ear=it.ear&&hasA()&&!ses.st.read;page(`${cue(ear?'Listen and type the digits':'Type the digits')}${ear?'':`<p class="big" lang="fr">${num(it.n)}</p>`}${spk(num(it.n))}${ear?'<button class="lk" data-a="read" style="background:var(--page)">I can\'t listen right now</button>':''}`,`<form id="f" style="display:grid;gap:12px"><input class="fld" id="a" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Digits"><button class="go">Check</button></form><div id="fb"></div>`);$('#a').focus({preventScroll:true});if(ear)say(num(it.n))}
+function drill(v){if(v==='num')return start(shuf([...Array(101).keys()]).slice(0,10).map((n,i)=>({t:'num',n,ear:i%2})),{name:'Numbers'});
+  const P=[['je',0],['tu',1],['elle',2],['on',2],['nous',3],['vous',4],['ils',5]],q=shuf(Object.keys(DATA.conj)).slice(0,10).map(v=>{const[p,i]=P[Math.floor(Math.random()*7)],f=DATA.conj[v][i];return{t:'quiz',l:{},x:['t',`${p==='je'&&vow.test(f)?"j'":p+' '}___ (${v})`,f]}});start(q,{name:'Verbs'})}
+/* sentences and conversations */
+function tiles(fr){const st=ses.st;if(!st.t){const a=tok(fr),L=new Set(a.map(x=>x.toLowerCase())),ex=shuf(DATA.words.filter(w=>met(w.i)||w.u==='meet').flatMap(w=>tok(w.ex))).filter(x=>!L.has(x.toLowerCase())&&!PROPER.test(x)&&(L.add(x.toLowerCase()),1)).slice(0,a.length>5?2:3);st.a=a;st.t=shuf([...a,...ex]);st.sel=[]}
+  return`<div class="tiles ans" id="ans" aria-live="polite">${st.sel.map((n,i)=>`<button class="tl" data-a="untile" data-v="${i}" lang="fr">${esc(st.t[n])}</button>`).join('')}</div><div class="tiles">${st.t.map((x,n)=>`<button class="tl${st.sel.includes(n)?' used':''}" data-a="tile" data-v="${n}" lang="fr">${esc(x)}</button>`).join('')}</div>`}
+function dBuild(it){const st=ses.st,ear=it.ear&&hasA()&&!st.read;if(!st.said&&ear){st.said=1;say(it.fr)}
+  page(`${cue(ear?'Build what you hear':'Say it in French')}${ear?'':`<p class="big" style="font-size:clamp(22px,6.4vw,30px)">${esc(it.en)}</p>`}${ear?`<div class="row">${spk(it.fr)}<button class="lk" data-a="slow" data-v="${esc(it.fr)}" style="background:var(--page)">Slower</button></div><button class="lk" data-a="read" style="background:var(--page)">I can't listen right now</button>`:''}`,`${tiles(it.fr)}<div id="fb"><button class="go" data-a="chk"${st.sel.length?'':' disabled'}>Check</button></div>`)}
+function chk(){const st=ses.st,it=ses.it,l=it.t==='talk'?it.T.l[it.n]:null,fr=l?l[1]:it.fr,ok=st.sel.map(n=>st.t[n]).join(' ').toLowerCase()===st.a.join(' ').toLowerCase();ses.all++;if(ok)ses.ok++;st.res=1;
+  if(it.s){log().s=(log().s||0)+1;save()}auto(fr);if(l){st.done=1;st.good=ok;return dTalk(it)}document.querySelectorAll('.tl').forEach(b=>b.disabled=true);
+  $('#fb').innerHTML=`<div style="display:grid;gap:12px"><p class="fb ${ok?'ok':'no'}">${ok?'Oui, parfait !':'Not quite. Here is the sentence:'}</p><div class="ex">${spk(fr,1)}<div><p lang="fr"><b>${F(fr)}</b></p><p>${esc(it.en)}</p></div></div><button class="go" data-a="next">Continue</button></div>`;$('#fb .go').focus({preventScroll:true});$('#fb').scrollIntoView({block:'end'})}
+function dTalk(it){const T=it.T,st=ses.st,cur=T.l[it.n],bub=(l,x)=>`<div class="bub ${l[0]}"><p lang="fr"><span class="hl ${l[0]==='o'?'o':'b'}">${F(l[1])}</span></p><small>${esc(l[2])}</small>${x||''}</div>`;const past=T.l.slice(0,it.n).map(l=>bub(l)).join('');
+  if(cur[0]==='o'&&!st.said){st.said=1;auto(cur[1])}const mine=cur[0]==='y'&&!st.done;
+  M.innerHTML=`<div class="s"><div class="body"><h3>${esc(T.t)}</h3><div>${past}${mine?'':bub(cur,`<span>${spk(cur[1],1)}</span>`)}</div><div class="sp"></div>${mine?`<div><p class="note">Your turn. Say:</p><p style="font-size:21px"><b>${esc(cur[2])}</b></p></div>${tiles(cur[1])}<div id="fb"><button class="go" data-a="chk"${st.sel.length?'':' disabled'}>Check</button></div>`:`${st.done?`<p class="fb ${st.good?'ok':'no'}">${st.good?'Oui !':'Not quite. Your line is in blue.'} <span class="note" style="font-weight:400">Now say it out loud.</span></p>`:''}<button class="go" data-a="line">Continue</button>`}</div></div>`;M.dataset.t='s';M.scrollTop=M.scrollHeight}
+function finish(){const n=ses.name,d=ses.daily,ok=ses.ok,all=ses.all,more=dueNow().length;
+  if(ses.lid){const r=(ses.le||{})[ses.lid]||[];const good=r.filter(Boolean).length>=r.length*.6;S.g[ses.lid]=Date.now();log().g=1;if(!card('g:'+ses.lid).st)grade('g:'+ses.lid,good?3:1,{noSteps:1});save()}
+  if(ses.tid){S.g['t:'+ses.tid]=Date.now();log().t=(log().t||0)+1;save()}
+  if(d)log().s=Math.max(log().s||0,3);save(true);const tom=Object.keys(S.c).filter(k=>live(k)&&S.c[k].st&&dayNum(S.c[k].due)<=today()+1).length;$('#top').innerHTML='';$('#top').hidden=true;
+  M.innerHTML=`<div class="s"><div class="sheet seyes" style="min-height:300px"><p class="date" lang="fr" style="line-height:1.7;padding:0"><span>${d?'Fini pour aujourd\'hui':'Bien joué'}</span></p><br>${cue(d?'Done for today':'Well done')}</div><div class="body"><div class="big3"><div><b>${all}</b><span>answers</span></div><div><b>${all?Math.round(100*ok/all):0}%</b><span>right</span></div><div><b>${tom}</b><span>due tomorrow</span></div></div>${d&&more?`<p>${plural(more,'review')} still waiting. They can wait until tomorrow too.</p>`:d?'<p>Your memory does its work between sessions. Come back tomorrow.</p>':''}<div class="sp"></div><button class="go" data-a="end">Close the notebook</button>${d&&more?'<button class="go alt" data-a="start">Do another set</button>':''}</div></div>`;ses.over=true}
+function lesson(id,q=[]){const l=LS.get(id);start([{t:'lesson',l},...q])}
+function practise(){const l=ses.it.l,qs=shuf(l.q).slice(0,6).map(x=>({t:'quiz',l,x}));if(ses.daily){ses.q.unshift(...qs,{t:'lend',l})}else{ses.lid=l.id;ses.q.unshift(...qs)}next()}
+
+/* ---------- actions ---------- */
+const opt=(k,v)=>{S.o[k]=v;S.o.m=Date.now();save()};
+const A={
+ tab(v){tab=v;open=null;view()},say(v,b){say(v,false,b)},slow(v){say(v,true)},
+ start(){daily()},word(v){word(v)},stay(){},shut(){$('#ov').innerHTML='';if(!ses)view()},
+ focus(v){open=v;opt('focus',v);list()},lesson(v){lesson(v)},drill(v){drill(v)},talk(v){const T=TALKS.find(t=>t.id===v);start(T.l.map((_,n)=>({t:'talk',T,n})),{tid:v})},
+ know(v){grade('r:'+v,4,{known:1});log().n=log().n||0;save();$('#ov').innerHTML='';view()},
+ again(v){const m=Date.now();for(const k of['r:'+v,'p:'+v])if(S.c[k])S.c[k]={...card('x:'),m};save();$('#ov').innerHTML='';view()},
+ pause(v){S.p[v]=[off(v)?0:1,Date.now()];save();$('#ov').innerHTML='';view()},
+ nextup(v){opt('next',[v,...S.o.next.filter(x=>x!==v&&!met(x))].slice(0,30));$('#ov').innerHTML='';tab='day';view()},
+ quit(){save(true);ses=null;view()},end(){ses=null;tab='day';view()},
+ undo(){const u=ses.undo;if(!u)return;const m=Date.now();S.c[u.k]=u.c?{...u.c,m}:{...card('x:'),m};S.l[today()]=JSON.parse(u.l);if(ses.it&&ses.it!==u.it)ses.q.unshift(ses.it);ses.undo=null;ses.done=Math.max(0,ses.done-1);ses.it=u.it;ses.st={};save();bar();draw()},
+ got(){const k='r:'+ses.it.i,now=Date.now();S.c[k]={...card(k),st:1,due:now+MIN*.6,m:now};log().n=(log().n||0)+1;save();next()},
+ known(){const k='r:'+ses.it.i;log().n=(log().n||0)+1;commit(k,4,{known:1})},
+ pick(v,b){pick(+v,b)},show(){ses.st.show=1;draw()},read(){ses.st.read=1;draw()},
+ rate(v){const k=ses.it.k;commit(k,+v,kind(k)==='g'?{noSteps:1}:{})},
+ key(v){const a=$('#a');if(!a)return;const s=a.selectionStart??a.value.length,e=a.selectionEnd??s;a.value=a.value.slice(0,s)+v+a.value.slice(e);a.focus();a.setSelectionRange(s+v.length,s+v.length)},
+ hint(v,b){ses.st.hint=1;const w=ses.st.w.fr,m=w.match(ART),n=(m?m[0].length:0)+(w.length>6?2:1);b.outerHTML=`<p class="note">Starts with: <b>${esc(w.slice(0,n))}</b></p>`;$('#a')?.focus()},
+ practice(){practise()},skip(){next()},next(){next()},line(){next()},
+ rpick(v,b){const st=ses.st;if(st.res)return;const ok=st.o[+v]===st.x[2][0];document.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(st.o[i]===st.x[2][0])x.classList.add('good')});if(!ok)b.classList.add('bad');ruleEnd(ok)},
+ tile(v){const st=ses.st;if(st.res||st.sel.includes(+v))return;st.sel.push(+v);redo()},untile(v){const st=ses.st;if(st.res)return;st.sel.splice(+v,1);redo()},chk(){if(!ses.st.res)chk()},
+ async copy(){const t=pack(S);$('#io').innerHTML='<textarea id="bk" readonly aria-label="Backup text"></textarea><p class="note" id="bkm">Copy this text and keep it somewhere safe.</p>';$('#bk').value=t;try{await navigator.clipboard.writeText(t);$('#bkm').textContent='Copied. Paste it into a note to keep it safe.'}catch(e){$('#bk').select()}},
+ imp(){$('#io').innerHTML='<textarea id="bk" placeholder="Paste your backup text here" aria-label="Paste backup"></textarea><button class="go" data-a="doimp" style="margin-top:8px">Restore</button><p class="note" id="bkm"></p>';$('#bk').focus()},
+ doimp(){try{S=merge(S,unpack($('#bk').value.trim()));save(true);view()}catch(e){$('#bkm').textContent="That text isn't a complete backup. Copy the whole thing and try again."}},
+ reset(){$('#ov').innerHTML=`<div class="ov" data-a="shut"><div role="alertdialog" aria-label="Erase progress" data-a="stay"><h3>Erase all progress?</h3><p>Every review, lesson and setting goes back to zero on all your devices. This can't be undone unless you copied a backup.</p><div class="two"><button class="go alt" data-a="shut">Keep it</button><button class="go" data-a="wipe">Erase</button></div></div></div>`},
+ wipe(){S=blank();S.z=Date.now();S.o.m=S.z;save(true);$('#ov').innerHTML='';tab='day';view()}};
+function redo(){const y=M.scrollTop;draw();M.scrollTop=y}
+const lend=it=>{const r=(ses.le||{})[it.l.id]||[];S.g[it.l.id]=Date.now();log().g=1;if(!card('g:'+it.l.id).st)grade('g:'+it.l.id,r.filter(Boolean).length>=r.length*.6?3:1,{noSteps:1});save();ses.done++;go()};
+{const d0=draw;draw=function(){if(ses.it.t==='lend')return lend(ses.it);d0()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-a=key]'))e.preventDefault()});
+document.addEventListener('submit',e=>{e.preventDefault();check()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;list()}if(t.id==='sn'){$('#snv').textContent=t.value}});
+document.addEventListener('change',e=>{const t=e.target;({unit(){unit=t.value;list()},vb(){$('#vt').innerHTML=cj(t.value)},sn(){opt('n',+t.value)},sa(){opt('auto',t.checked?1:0)},sr(){opt('rate',+t.value)},sv(){opt('voice',t.value)}})[t.id]?.()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').firstChild)return A.shut();if(!ses||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('.gr button,.opt:not(:disabled)')[+e.key-1];if(b)b.click()}else if(e.key===' '&&e.target.tagName!=='BUTTON'){const b=$('[data-a=show]');if(b){e.preventDefault();b.click()}}});
+
+try{const j=localStorage.getItem(KEY);if(j)S=unpack(j)}catch(e){}
+try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){where='none'}
+const boot=d=>{if(d&&d.tab)tab=d.tab;view();connect()};
+try{self.claude?.hot?.snapshot?.(()=>({tab}))}catch(e){}
+if(self.claude?.hot?.ready)claude.hot.ready(boot);else boot({});
+setInterval(()=>{if(!ses&&tab==='day'&&!$('#ov').firstChild&&M.dataset.d!==String(today())){M.dataset.d=today();view()}},60000);
+}
+
+</script>
+</body>
+</html>
